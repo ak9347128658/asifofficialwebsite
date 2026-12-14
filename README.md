@@ -22,7 +22,7 @@ python -m http.server 8000   # then open http://localhost:8000
 ```
 
 ## Deploy
-Upload the folder to any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages, S3 + CloudFront) and point `asifkhanofficial.in` at it.
+AWS S3 + CloudFront with a free SSL certificate, using one script. See [DEPLOY.md](DEPLOY.md).
 
 ## Update videos
 Edit the `VIDEOS` object at the top of `script.js`. Each entry is `[videoId, title, optionalEpisodeLabel]`.
