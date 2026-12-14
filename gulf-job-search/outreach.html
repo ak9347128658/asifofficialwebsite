@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qatar Outreach</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --ink:#0f1f3d; --muted:#5b6475; --line:#e3e6ee; --blue:#2550d8; --green:#1f9d55; --done:#eef7f1; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1420; --card:#171e2e; --ink:#e8ecf5; --muted:#98a2b8; --line:#2a3348; --blue:#7c9bff; --green:#4cc38a; --done:#15281f; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, Segoe UI, sans-serif; }
+  main { max-width:980px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { margin:0 0 4px; font-size:24px; }
+  p.sub { margin:0 0 18px; color:var(--muted); }
+  .note { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:8px; padding:12px 14px; margin:0 0 18px; color:var(--muted); }
+  .note b { color:var(--ink); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  tr.done td { background:var(--done); }
+  .org { font-weight:600; }
+  .meta { color:var(--muted); font-size:13px; }
+  a.btn { display:inline-block; padding:6px 10px; margin:2px 4px 2px 0; border-radius:6px; color:#fff; text-decoration:none; font-size:13px; font-weight:600; white-space:nowrap; }
+  a.wa { background:var(--green); }
+  a.gm { background:var(--blue); }
+  a.tel { background:transparent; color:var(--blue); border:1px solid var(--line); }
+  label { cursor:pointer; white-space:nowrap; font-size:13px; }
+  details { margin-top:22px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  pre { white-space:pre-wrap; font:13px/1.5 ui-monospace, Consolas, monospace; margin:8px 0 0; }
+  @media (max-width:640px) { th:nth-child(2), td:nth-child(2) { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Qatar recruiter outreach</h1>
+  <p class="sub">Click a button, check the message, press <b>Send</b>. Tick the box when done (saved in this browser only).</p>
+
+  <div class="note">
+    <b>WhatsApp heads-up:</b> all these Qatar numbers start with 4 and are <b>office landlines</b>. Qatar mobiles start with 3, 5, 6 or 7. Most landlines aren't on WhatsApp, so WhatsApp will often say <i>"not on WhatsApp"</i>. When that happens, <b>use the email button or call</b> (Sun–Thu, 9:00–12:00 Doha = 11:30–14:30 India).<br>
+    <b>Gmail:</b> email buttons open a ready Gmail draft in <b>ak2311581@gmail.com</b>. Make sure you're signed in to that account.
+  </div>
+
+  <table>
+    <thead><tr><th>Done</th><th>Type</th><th>Contact</th><th>Reach out</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <details>
+    <summary><b>Preview the messages</b></summary>
+    <pre id="preview"></pre>
+  </details>
+</main>
+
+<script>
+const GMAIL = "ak2311581@gmail.com";
+const LINKS =
+`Portfolio: https://www.asifkhanofficial.in
+CV (PDF): https://www.asifkhanofficial.in/assets/Asif-Khan-Resume.pdf
+LinkedIn: https://www.linkedin.com/in/asif-khan-31b7a8187
+GitHub: https://github.com/ak9347128658`;
+
+const contacts = [
+  { org:"Michael Page Doha",      type:"Agency",  phone:"97444133500", email:"" },
+  { org:"NES Fircroft Doha",      type:"Agency",  phone:"97444238222", email:"qatar@fircroft.com" },
+  { org:"Airswift Doha",          type:"Agency",  phone:"97444164547", email:"" },
+  { org:"Brunel Qatar",           type:"Agency",  phone:"97440403434", email:"" },
+  { org:"LA Recruitment Doha",    type:"Agency",  phone:"97444689350", email:"" },
+  { org:"QHR Qatar",              type:"Agency",  phone:"97440011644", email:"info@qhr.qa" },
+  { org:"Adecco Qatar",           type:"Agency",  phone:"97444101500", email:"" },
+  { org:"DevsData Doha",          type:"Agency",  phone:"",            email:"doha@devsdata.com" },
+  { org:"C2HR Qatar",             type:"Agency",  phone:"",            email:"qatar@c2hr.net" },
+  { org:"Robert Walters (Dubai, covers Qatar)", type:"Agency", phone:"97148180100", email:"dubai@robertwalters.com" },
+  { org:"Mannai Technologies",    type:"Company", phone:"97444558888", email:"ict.info@mannai.com.qa" },
+  { org:"Malomatia",              type:"Company", phone:"97444992888", email:"info@malomatia.com" },
+  { org:"MEEZA",                  type:"Company", phone:"97440040000", email:"info@meeza.net" },
+  { org:"QSTP (Science & Tech Park)", type:"Company", phone:"97444547070", email:"info@qstp.org.qa" },
+];
+
+function waText(c) {
+  return `Hello ${c.org} team,
+
+I'm Asif Khan, a Full-Stack & Generative AI Engineer from India with 4+ years' experience (React/Next.js, Node.js/NestJS, Python/FastAPI, AWS, AI agents). I'm looking for software engineering roles in Qatar and am ready to relocate to Doha.
+
+Could you please share the right contact in your ${c.type === "Agency" ? "technology recruitment team" : "HR / Talent Acquisition team"} so I can send my CV?
+
+${LINKS}
+
+Thank you!`;
+}
+
+function mailSubject() {
+  return "Full-Stack & GenAI Engineer (4+ yrs) | Open to relocate to Doha";
+}
+
+function mailBody(c) {
+  const ask = c.type === "Agency"
+    ? "I would be grateful if you could consider me for any current or upcoming software / AI engineering roles with your Qatar clients."
+    : "I would be grateful if you could forward my profile to your HR / Talent Acquisition team for any software or AI engineering openings.";
+  return `Dear ${c.org} team,
+
+I'm Asif Khan, a Full-Stack & Generative AI Engineer with 4+ years of experience building production SaaS, and I'm looking to relocate to Doha, Qatar.
+
+- Currently at Kavion.ai building KOTA, a Python AI agent that sets up and tests software projects end to end
+- Frontend: React, Next.js, React Native
+- Backend: Node.js, NestJS, Python (FastAPI, Django), REST & microservices
+- Data & Cloud: PostgreSQL, MongoDB, Redis, AWS (Lambda, Step Functions, S3, SQS), Terraform, Docker
+- Generative AI: AI agents, RAG, MCP, OpenAI Agent SDK
+- Author of 3 open-source PyPI libraries and 2 live products
+
+${ask}
+
+${LINKS}
+
+Location: India | Ready to relocate to Doha | Available for online interviews
+
+Kind regards,
+Asif Khan
+${GMAIL}`;
+}
+
+const enc = encodeURIComponent;
+const key = c => "done:" + c.org;
+const get = k => { try { return localStorage.getItem(k) === "1"; } catch { return false; } };
+const set = (k, v) => { try { localStorage.setItem(k, v ? "1" : "0"); } catch {} };
+
+const tbody = document.getElementById("rows");
+for (const c of contacts) {
+  const tr = document.createElement("tr");
+  if (get(key(c))) tr.className = "done";
+  let btns = "";
+  if (c.phone) {
+    btns += `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${c.phone}?text=${enc(waText(c))}">WhatsApp</a>`;
+    btns += `<a class="btn tel" href="tel:+${c.phone}">+${c.phone}</a>`;
+  }
+  if (c.email) {
+    const url = `https://mail.google.com/mail/?authuser=${enc(GMAIL)}&view=cm&fs=1&to=${enc(c.email)}&su=${enc(mailSubject())}&body=${enc(mailBody(c))}`;
+    btns += `<a class="btn gm" target="_blank" rel="noopener" href="${url}">Gmail → ${c.email}</a>`;
+  }
+  tr.innerHTML = `<td><label><input type="checkbox" ${get(key(c)) ? "checked" : ""}> sent</label></td>
+    <td class="meta">${c.type}</td>
+    <td class="org">${c.org}</td>
+    <td>${btns}</td>`;
+  tr.querySelector("input").addEventListener("change", e => {
+    set(key(c), e.target.checked);
+    tr.className = e.target.checked ? "done" : "";
+  });
+  tbody.appendChild(tr);
+}
+
+document.getElementById("preview").textContent =
+  "── WhatsApp ──\n\n" + waText(contacts[1]) +
+  "\n\n── Email ──\nSubject: " + mailSubject() + "\n\n" + mailBody(contacts[1]);
+</script>
+</body>
+</html>
