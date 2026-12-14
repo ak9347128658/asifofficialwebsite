@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Asif Khan">
+  <defs>
+    <linearGradient id="akBg2" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset=".55" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#06d6c7"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#akBg2)"/>
+  <path d="M11.5 45 L21.5 19 L31.5 45" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 19 V45" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M53 19 L41.5 32 L53 45" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="21.5" cy="36.2" r="3.1" fill="#fff"/>
+  <text x="78" y="33" font-family="Geist, Inter, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.5" fill="currentColor">Asif Khan</text>
+  <text x="79" y="53" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-size="12" letter-spacing="1.5" fill="#6b7aa1">FULL-STACK · GEN AI</text>
+</svg>
