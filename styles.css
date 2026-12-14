@@ -110,6 +110,7 @@ svg.lucide { width: 1.1em; height: 1.1em; stroke-width: 1.9; flex-shrink: 0; }
 .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
 @media (min-width: 720px) { .container { padding: 0 32px; } }
 img.inv { filter: var(--inv); }
+img.inv-dark { filter: var(--inv) hue-rotate(180deg) brightness(1.1); }
 
 /* subtle grid backdrop with fade */
 .bg-grid {
@@ -302,6 +303,60 @@ img.inv { filter: var(--inv); }
 .p-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
 .p-head svg { width: 26px; height: 26px; color: var(--primary); }
 .badge { font: 500 .72rem var(--mono); padding: 4px 10px; border-radius: 999px; color: var(--teal); background: color-mix(in srgb, var(--teal) 12%, transparent); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); }
+
+/* ---------- What I do: bento ---------- */
+.bento { display: grid; gap: 18px; }
+@media (min-width: 720px) { .bento { grid-template-columns: repeat(2, 1fr); } .svc.wide { grid-column: span 2; } }
+@media (min-width: 1100px) { .bento { grid-template-columns: repeat(4, 1fr); } }
+.svc {
+  --c: var(--violet);
+  position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0;
+  padding: 26px; border-radius: 24px; border: 1px solid var(--border);
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--c) 10%, transparent), transparent 55%),
+    var(--surface);
+  transition: transform .25s, border-color .25s;
+  overflow: hidden;
+}
+.svc:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 40%, var(--border)); }
+.svc.spot::before { background: radial-gradient(380px circle at var(--mx) var(--my), color-mix(in srgb, var(--c) 16%, transparent), transparent 50%); }
+.svc.spot::after { background: radial-gradient(240px circle at var(--mx) var(--my), color-mix(in srgb, var(--c) 85%, transparent), transparent 70%); }
+.svc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.svc-icon {
+  position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px;
+  color: var(--c);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 22%, transparent), color-mix(in srgb, var(--c) 6%, transparent));
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 30px -12px var(--c);
+}
+.svc-icon svg { width: 24px; height: 24px; stroke-width: 1.6; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c) 60%, transparent)); }
+.svc-no { font: 500 .8rem var(--mono); color: var(--muted); letter-spacing: .08em; }
+.svc h3 { font-size: 1.22rem; margin-bottom: 6px; }
+.svc p { color: var(--text-2); font-size: .95rem; margin-bottom: 18px; }
+.svc-logos { list-style: none; display: flex; gap: 8px; padding: 0; margin: auto 0 0; }
+.svc-logos li { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); }
+.svc-logos img { width: 20px; height: 20px; object-fit: contain; }
+.svc-logos img[alt="AWS"] { width: 26px; }
+
+/* wide cards: copy + visual side by side */
+.svc.wide { display: grid; gap: 24px; align-items: center; }
+@media (min-width: 900px) { .svc.wide { grid-template-columns: 1.1fr 1fr; } }
+.svc-main { display: flex; flex-direction: column; height: 100%; }
+
+/* agent flow visual */
+.flow { position: relative; display: grid; justify-items: center; gap: 10px; padding: 20px; border-radius: 18px; border: 1px dashed color-mix(in srgb, var(--c) 35%, var(--border)); background: color-mix(in srgb, var(--c) 5%, transparent); }
+.node { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px; font: 500 .76rem var(--mono); color: var(--text-2); background: var(--surface-solid); border: 1px solid var(--border-strong); white-space: nowrap; }
+.node svg { width: 15px; height: 15px; color: var(--c); }
+.node.agent { color: #fff; border-color: transparent; background: linear-gradient(120deg, var(--violet), var(--blue)); box-shadow: 0 0 30px -6px var(--glow-a); }
+.node.agent svg { color: #fff; }
+.wire { width: 2px; height: 18px; background: linear-gradient(var(--border-strong), var(--c)); }
+.tools { position: relative; display: flex; flex-wrap: nowrap; justify-content: center; gap: 6px; padding-top: 14px; }
+.tools::before { content: ""; position: absolute; top: 0; left: 50%; width: 2px; height: 12px; background: var(--c); transform: translateX(-50%); }
+
+/* ERP chips */
+.erp-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; align-content: center; }
+.erp-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; font-size: .84rem; font-weight: 500; background: var(--surface-2); border: 1px solid var(--border); }
+.erp-chips img { width: 30px; height: 16px; object-fit: contain; }
 
 /* ---------- KOTA ---------- */
 .kota {
