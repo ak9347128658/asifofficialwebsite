@@ -11,6 +11,7 @@
 | Jisr (Saudi) | WhatsApp | Job applications aren't accepted on this chat; send CVs to careers@jisr.net | Emailed careers@jisr.net |
 | NoahLabs (Oman) | WhatsApp | AI bot: job applications are outside its scope | Emailed info@noahlabs.tech |
 | Galaxium Coding (Qatar) | Email | Auto-reply: "received, our team will respond" | Wait |
+| **Tocaan (Kuwait)** | WhatsApp (Meta AI), 16 Dec | "Please apply at tocaan.com/en/careers" | Applied 16 Dec, 1:18 PM. Full-Stack Developer, full-time, joining 15 Jan 2027 (30 days notice), expected 1000 KWD/month, CV PDF attached. The site confirmed it was sent, and a thank-you went out on WhatsApp. |
 
 ## Outreach log
 
