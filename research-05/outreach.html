@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gulf Outreach Round 5</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --ink:#0f1f3d; --muted:#5b6475; --line:#e3e6ee; --blue:#2550d8; --green:#1f9d55; --done:#eef7f1; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1420; --card:#171e2e; --ink:#e8ecf5; --muted:#98a2b8; --line:#2a3348; --blue:#7c9bff; --green:#4cc38a; --done:#15281f; --warn:#f0a35a; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, Segoe UI, sans-serif; }
+  main { max-width:1060px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { margin:0 0 4px; font-size:24px; }
+  p.sub { margin:0 0 16px; color:var(--muted); }
+  .note { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:8px; padding:12px 14px; margin:0 0 16px; color:var(--muted); }
+  .note b { color:var(--ink); }
+  .filters { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .filters button { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:6px 12px; border-radius:999px; cursor:pointer; font:inherit; font-size:13px; }
+  .filters button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  tr.done td { background:var(--done); }
+  .org { font-weight:600; }
+  .meta { color:var(--muted); font-size:13px; }
+  .warn { color:var(--warn); font-size:12px; display:block; font-weight:500; }
+  a.btn { display:inline-block; padding:6px 10px; margin:2px 4px 2px 0; border-radius:6px; color:#fff; text-decoration:none; font-size:13px; font-weight:600; white-space:nowrap; }
+  a.wa { background:var(--green); }
+  a.gm { background:var(--blue); }
+  label { cursor:pointer; white-space:nowrap; font-size:13px; }
+  @media (max-width:640px) { th:nth-child(2), td:nth-child(2) { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gulf recruiter outreach — round 2</h1>
+  <p class="sub">Click a button, check the message, press <b>Send</b>, then tick the row. Ticks are saved in this browser only.</p>
+  <div class="note">
+    <b>WhatsApp</b> numbers here are mobiles the companies published themselves. Rows marked ⚠️ are general or sales lines, or come from a source I couldn't fully check. For those, the message asks whether they accept CVs.<br>
+    <b>Gmail</b> buttons open a draft in <b>ak2311581@gmail.com</b>.<br>
+    <b>Never pay any "recruiter" a fee.</b>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="wrap">
+  <table>
+    <thead><tr><th>Done</th><th>Country</th><th>Contact</th><th>Reach out</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  </div>
+</main>
+
+<script>
+const GMAIL = "ak2311581@gmail.com";
+const LINKS =
+`Portfolio: https://www.asifkhanofficial.in
+CV (PDF): https://www.asifkhanofficial.in/assets/Asif-Khan-Resume.pdf
+LinkedIn: https://www.linkedin.com/in/asif-khan-31b7a8187
+GitHub: https://github.com/ak9347128658`;
+
+// country -> city used in messages
+const CITY = { Qatar:"Doha", UAE:"Dubai", Saudi:"Riyadh", Kuwait:"Kuwait City", Bahrain:"Bahrain", Oman:"Muscat" };
+
+// type: Agency | Company ; warn: optional caution text
+const contacts = [
+  {"c":"Qatar","org":"Cplusoft","type":"Company","wa":"97471991599","email":"contact@cplusoft.com","warn":"line"},
+  {"c":"Qatar","org":"1001 AI","type":"Company","wa":"","email":"careers@1001.ai","warn":"line"},
+  {"c":"Qatar","org":"Arabic.AI","type":"Company","wa":"","email":"careers@arabic.ai","warn":"line"},
+  {"c":"Qatar","org":"QatSol","type":"Company","wa":"","email":"hr@qatsol.com","warn":"line"},
+  {"c":"Qatar","org":"Odysense","type":"Company","wa":"97430666516","email":"contact@odysense.com","warn":"line"},
+  {"c":"Qatar","org":"Keeways","type":"Company","wa":"","email":"careers@keeways.com","warn":"line"},
+  {"c":"Qatar","org":"Fatora","type":"Company","wa":"97477228229","email":"sales@fatora.io","warn":"line"},
+  {"c":"Qatar","org":"Intertec Systems","type":"Company","wa":"","email":"Recruitment@intertecsys.com","warn":"line"},
+  {"c":"Qatar","org":"Techno Q","type":"Company","wa":"97466133888","email":"recruitment@technoq.com","warn":"line"},
+  {"c":"Kuwait","org":"Digital Processing Systems (DPS)","type":"Company","wa":"","email":"dpssales@dpskw.com","warn":"line"},
+  {"c":"Kuwait","org":"CODED","type":"Company","wa":"96560791018","email":"hello@joincoded.com","warn":"line"},
+  {"c":"Kuwait","org":"Shaarait","type":"Company","wa":"96560617109","email":"careers@shaarait.com","warn":"line"},
+  {"c":"Kuwait","org":"CliqTechno","type":"Company","wa":"96594914890","email":"sales@cliqtechno.com","warn":"line"},
+  {"c":"Kuwait","org":"Ottu","type":"Company","wa":"96599427060","email":"ottu@ottu.com","warn":"line"},
+  {"c":"Kuwait","org":"Icetulip","type":"Company","wa":"96597754394","email":"info@icetulip.com","warn":"line"},
+  {"c":"UAE","org":"Deeplight","type":"Company","wa":"","email":"accelerate@deeplight.ae","warn":"line"},
+  {"c":"UAE","org":"Flatgigs","type":"Agency","wa":"","email":"hello@flatgigs.com","warn":"line"},
+  {"c":"UAE","org":"Tahawal AI Solutions","type":"Company","wa":"","email":"info@tahawal.ai","warn":"line"},
+  {"c":"UAE","org":"HYVE AI Labs","type":"Company","wa":"971509141513","email":"ai@hyve.ae","warn":"line"},
+  {"c":"UAE","org":"Saal.ai","type":"Company","wa":"","email":"info@saal.ai","warn":"line"},
+  {"c":"UAE","org":"Xische and Co","type":"Company","wa":"","email":"careers@xische.freshteam.com","warn":"line"},
+  {"c":"UAE","org":"Gligx Technologies","type":"Company","wa":"971556375945","email":"info@gligx.com","warn":"line"},
+  {"c":"UAE","org":"TechGropse","type":"Company","wa":"971507629434","email":"hr@techgropse.com","warn":"line"},
+  {"c":"UAE","org":"TalentBridge HR Consultancy","type":"Agency","wa":"","email":"jobs@talentbridge.ae","warn":"line"},
+  {"c":"Oman","org":"Bahwan CyberTek","type":"Company","wa":"","email":"hr@bahwancybertek.com","warn":"line"},
+  {"c":"Oman","org":"Wiya.ai","type":"Company","wa":"","email":"info@wiya.ai","warn":"line"},
+  {"c":"Oman","org":"OGB Labs","type":"Company","wa":"96871110727","email":"hello@ogblabs.com","warn":"line"},
+  {"c":"Oman","org":"Mesdac Solutions","type":"Company","wa":"","email":"info@mesdac.com","warn":"line"},
+  {"c":"Oman","org":"Onsor Technologies","type":"Company","wa":"96879020597","email":"Info@onsor.om","warn":"line"},
+  {"c":"Saudi","org":"Qoyod","type":"Company","wa":"","email":"careers@qoyod.com","warn":"line"},
+  {"c":"Saudi","org":"Nana","type":"Company","wa":"","email":"careers@nana.sa","warn":"line"},
+  {"c":"Saudi","org":"Nuxera AI","type":"Company","wa":"966533070470","email":"contact@nuxera.ai","warn":"line"},
+  {"c":"Saudi","org":"Tamkeen Technologies","type":"Company","wa":"","email":"info@tamkeentech.sa","warn":"line"},
+  {"c":"Saudi","org":"Lean Business Services","type":"Company","wa":"","email":"info@lean.sa","warn":"line"},
+  {"c":"Saudi","org":"Brackets Technology","type":"Company","wa":"966547661877","email":"brackets@brackets-tech.com","warn":"line"},
+  {"c":"Saudi","org":"Abwab Digital (Rasad)","type":"Company","wa":"966135101525","email":"info@abwabdigital.com","warn":"line"},
+  {"c":"Saudi","org":"Nadia Global","type":"Agency","wa":"966546282781","email":"contact@nadiaglobal.com","warn":"line"},
+  {"c":"Bahrain","org":"Aion Digital","type":"Company","wa":"97336009813","email":"info@aiondigital.com","warn":"line"},
+  {"c":"Bahrain","org":"Space Tap","type":"Company","wa":"97339003361","email":"admin@spacetapbh.com","warn":"line"},
+  {"c":"Bahrain","org":"INFORISE","type":"Company","wa":"","email":"info@inforiseit.com","warn":"line"},
+  {"c":"Bahrain","org":"Abdulaal IT Solutions","type":"Company","wa":"","email":"info@abdulaalit.com","warn":"line"},
+  {"c":"Bahrain","org":"Braxtone Group","type":"Company","wa":"","email":"info@braxtone.com","warn":"line"},
+];
+
+const general = c => (c.warn || "").includes("line");
+
+function waText(c) {
+  const city = CITY[c.c];
+  const ask = general(c)
+    ? `Do you accept CVs for software engineering roles? If so, could you share the right contact?`
+    : `Could you please share the right contact in your ${c.type === "Agency" ? "technology recruitment team" : "HR / Talent Acquisition team"} so I can send my CV?`;
+  return `Hello ${c.org} team,
+
+I'm Asif Khan, a Full-Stack & Generative AI Engineer from India with 4+ years' experience (React/Next.js, Node.js/NestJS, Python/FastAPI, AWS, AI agents). I'm looking for software engineering roles in ${c.c === "Saudi" ? "Saudi Arabia" : c.c} and am ready to relocate to ${city}.
+
+${ask}
+
+${LINKS}
+
+Thank you!`;
+}
+
+function subject(c) {
+  return c.org === "IT Solutions Qatar"
+    ? "Career application - Full-Stack & GenAI Engineer (4+ yrs)"
+    : `Full-Stack & GenAI Engineer (4+ yrs) | Open to relocate to ${CITY[c.c]}`;
+}
+
+function mailBody(c) {
+  const country = c.c === "Saudi" ? "Saudi Arabia" : c.c;
+  const ask = c.type === "Agency"
+    ? `I would be grateful if you could consider me for any current or upcoming software / AI engineering roles with your ${country} clients.`
+    : "I would be grateful if you could consider me, or forward my profile to your HR / Talent Acquisition team, for any software or AI engineering openings.";
+  return `Dear ${c.org} team,
+
+I'm Asif Khan, a Full-Stack & Generative AI Engineer with 4+ years of experience building production SaaS, and I'm looking to relocate to ${CITY[c.c]}, ${country}.
+
+- Currently at Kavion.ai building KOTA, a Python AI agent that sets up and tests software projects end to end
+- Frontend: React, Next.js, React Native
+- Backend: Node.js, NestJS, Python (FastAPI, Django), REST & microservices
+- Data & Cloud: PostgreSQL, MongoDB, Redis, AWS (Lambda, Step Functions, S3, SQS), Terraform, Docker
+- Generative AI: AI agents, RAG, MCP, OpenAI Agent SDK
+- Author of 3 open-source PyPI libraries and 2 live products
+
+${ask}
+
+${LINKS}
+
+Location: India | Ready to relocate | Available for online interviews
+
+Kind regards,
+Asif Khan
+${GMAIL}`;
+}
+
+const enc = encodeURIComponent;
+const key = c => "r5done:" + c.org;
+const get = k => { try { return localStorage.getItem(k) === "1"; } catch { return false; } };
+const set = (k, v) => { try { localStorage.setItem(k, v ? "1" : "0"); } catch {} };
+
+const tbody = document.getElementById("rows");
+for (const c of contacts) {
+  const tr = document.createElement("tr");
+  tr.dataset.country = c.c;
+  if (get(key(c))) tr.className = "done";
+  let btns = "";
+  if (c.wa) btns += `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${c.wa}?text=${enc(waText(c))}">WhatsApp +${c.wa}</a>`;
+  if (c.email) {
+    const url = `https://mail.google.com/mail/?authuser=${enc(GMAIL)}&view=cm&fs=1&to=${enc(c.email)}&su=${enc(subject(c))}&body=${enc(mailBody(c))}`;
+    btns += `<a class="btn gm" target="_blank" rel="noopener" href="${url}">Gmail → ${c.email}</a>`;
+  }
+  tr.innerHTML = `<td><label><input type="checkbox" ${get(key(c)) ? "checked" : ""}> sent</label></td>
+    <td class="meta">${c.c}</td>
+    <td><span class="org">${c.org}</span> <span class="meta">· ${c.type}</span>${c.warn ? `<span class="warn">${c.warn}</span>` : ""}</td>
+    <td>${btns}</td>`;
+  tr.querySelector("input").addEventListener("change", e => {
+    set(key(c), e.target.checked);
+    tr.className = e.target.checked ? "done" : "";
+  });
+  tbody.appendChild(tr);
+}
+
+const filters = document.getElementById("filters");
+["All", ...Object.keys(CITY)].forEach(name => {
+  const b = document.createElement("button");
+  const n = name === "All" ? contacts.length : contacts.filter(c => c.c === name).length;
+  b.textContent = `${name} (${n})`;
+  if (name === "All") b.className = "on";
+  b.onclick = () => {
+    filters.querySelectorAll("button").forEach(x => x.className = "");
+    b.className = "on";
+    tbody.querySelectorAll("tr").forEach(tr => tr.style.display = (name === "All" || tr.dataset.country === name) ? "" : "none");
+  };
+  filters.appendChild(b);
+});
+</script>
+</body>
+</html>

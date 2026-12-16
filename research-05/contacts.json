@@ -1,0 +1,422 @@
+[
+ {
+  "c": "Qatar",
+  "org": "Cplusoft",
+  "type": "Company",
+  "wa": "97471991599",
+  "email": "contact@cplusoft.com",
+  "warn": "line",
+  "src": "https://cplusoft.com/careers",
+  "note": "AI, software, data and cloud engineering firm in Doha (Al-Funduq 61); open Doha roles: Full Stack Software Engineer (MERN) and Sr. AI Engineer | Caveat: Careers page says send resume to contact@; offices also in Islamabad, London, Chicago"
+ },
+ {
+  "c": "Qatar",
+  "org": "1001 AI",
+  "type": "Company",
+  "wa": "",
+  "email": "careers@1001.ai",
+  "warn": "line",
+  "src": "https://careers.1001.ai/",
+  "note": "AI for high-stakes industrial decisions; open Forward Deployed Engineer role in Doha/Dubai/London | Caveat: Senior, AI-heavy startup; Doha is a hiring location but no Doha address published"
+ },
+ {
+  "c": "Qatar",
+  "org": "Arabic.AI",
+  "type": "Company",
+  "wa": "",
+  "email": "careers@arabic.ai",
+  "warn": "line",
+  "src": "https://arabic.ai/contact",
+  "note": "Arabic LLM and AI agents company; careers email on contact page; recent AI and Agents roles in the Gulf | Caveat: Regional AI company; Doha is one of four offices (Dubai, Riyadh, Amman, Doha)"
+ },
+ {
+  "c": "Qatar",
+  "org": "QatSol",
+  "type": "Company",
+  "wa": "",
+  "email": "hr@qatsol.com",
+  "warn": "line",
+  "src": "https://qatsol.com/careers",
+  "note": "Doha software house (Al Rawabi St): app development, data and AI, MLOps, cloud, staff augmentation; remote-first, hires across GCC | Caveat: Only open role now is a German-speaking Project Manager; send speculative CV"
+ },
+ {
+  "c": "Qatar",
+  "org": "Odysense",
+  "type": "Company",
+  "wa": "97430666516",
+  "email": "contact@odysense.com",
+  "warn": "line",
+  "src": "https://odysense.com/contact",
+  "note": "Doha digital agency and software company at QSTP Innovation Centre; web apps, mobile apps, own products incl. WASL WhatsApp AI | Caveat: No careers page; general contact email; number is a tel link, WhatsApp not confirmed"
+ },
+ {
+  "c": "Qatar",
+  "org": "Keeways",
+  "type": "Company",
+  "wa": "",
+  "email": "careers@keeways.com",
+  "warn": "line",
+  "src": "https://keeways.com/careers",
+  "note": "Software engineering firm that designs, builds and runs software systems; offices Beirut, Doha, London | Caveat: Careers page says no roles open right now; HQ Beirut with Doha office"
+ },
+ {
+  "c": "Qatar",
+  "org": "Fatora",
+  "type": "Company",
+  "wa": "97477228229",
+  "email": "sales@fatora.io",
+  "warn": "line",
+  "src": "https://fatora.io/contact",
+  "note": "Qatar fintech: invoicing, payment links, POS and payment gateway for merchants; general jobs page at fatora.io/jobs | Caveat: Only sales@ and support@ published (no careers email); jobs page has no listed roles; project of MaktApp"
+ },
+ {
+  "c": "Qatar",
+  "org": "Intertec Systems",
+  "type": "Company",
+  "wa": "",
+  "email": "Recruitment@intertecsys.com",
+  "warn": "line",
+  "src": "https://intertecsystems.com/contact",
+  "note": "GCC systems integrator: cloud, cybersecurity, data and AI, digital solutions; careers page invites CVs to be matched with roles | Caveat: HQ Dubai with Doha office; recruitment email appears in a fraud-notice line on contact page; mainly infra/cloud integrator"
+ },
+ {
+  "c": "Qatar",
+  "org": "Techno Q",
+  "type": "Company",
+  "wa": "97466133888",
+  "email": "recruitment@technoq.com",
+  "warn": "line",
+  "src": "https://technoq.com/careers",
+  "note": "Qatar systems integrator (ELV, IT business solutions, hospitality systems) with KSA and Oman offices; WhatsApp Business number on site | Caveat: Mainly ELV / AV systems integrator; only open role is ELV Sales Consultant, weak dev fit"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Digital Processing Systems (DPS)",
+  "type": "Company",
+  "wa": "",
+  "email": "dpssales@dpskw.com",
+  "warn": "line",
+  "src": "https://www.dpskw.com/careers",
+  "note": "Salmiya software company: agentic and GenAI solutions, DPS GPT, Liferay, custom development; open Agentic AI Engineer role in Salmiya | Caveat: Only email published is the sales address; careers page uses a web form"
+ },
+ {
+  "c": "Kuwait",
+  "org": "CODED",
+  "type": "Company",
+  "wa": "96560791018",
+  "email": "hello@joincoded.com",
+  "warn": "line",
+  "src": "https://coded.kw/careers",
+  "note": "Kuwait AI and tech education provider (Free Trade Zone); open AI Engineer (AI Factory) and Senior Technical Instructor roles | Caveat: Coding and AI academy rather than software house"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Shaarait",
+  "type": "Company",
+  "wa": "96560617109",
+  "email": "careers@shaarait.com",
+  "warn": "line",
+  "src": "https://shaarait.com/careers",
+  "note": "Kuwait City IT services and integrator: secure identity, AI and digital transformation, data centres, enterprise apps | Caveat: Current openings are BD Manager and Oracle WebCenter admin, not full-stack"
+ },
+ {
+  "c": "Kuwait",
+  "org": "CliqTechno",
+  "type": "Company",
+  "wa": "96594914890",
+  "email": "sales@cliqtechno.com",
+  "warn": "line",
+  "src": "https://cliqtechno.com/contact-us",
+  "note": "Farwaniya, Kuwait app and web development firm; mobile, web, eCommerce and AI development | Caveat: No careers page; only sales email published"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Ottu",
+  "type": "Company",
+  "wa": "96599427060",
+  "email": "ottu@ottu.com",
+  "warn": "line",
+  "src": "https://ottu.com/contact",
+  "note": "Kuwait payments fintech (Dar Al-Awadi Tower, Sharq): payment links, white-label payment tech; offices across GCC | Caveat: Emails Cloudflare-obfuscated on page (decoded); no careers page found"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Icetulip",
+  "type": "Company",
+  "wa": "96597754394",
+  "email": "info@icetulip.com",
+  "warn": "line",
+  "src": "https://icetulip.com/contact",
+  "note": "Agency serving Kuwait and UAE: branding, web and app development, social media; Kuwait office at Sanam Tower, Kuwait City | Caveat: Marketing agency first, dev is one service; HQ Lebanon with Kuwait office"
+ },
+ {
+  "c": "UAE",
+  "org": "Deeplight",
+  "type": "Company",
+  "wa": "",
+  "email": "accelerate@deeplight.ae",
+  "warn": "line",
+  "src": "https://deeplight.ae/careers",
+  "note": "DIFC Dubai AI and agentic-automation consultancy; posted Full Stack Developer for its Agentic Workflow Automation platform (Dubai/Abu Dhabi, hybrid) | Caveat: Only a general business inbox is published; roles also go through Workable (apply.workable.com/deeplight)"
+ },
+ {
+  "c": "UAE",
+  "org": "Flatgigs",
+  "type": "Agency",
+  "wa": "",
+  "email": "hello@flatgigs.com",
+  "warn": "line",
+  "src": "https://flatgigs.com",
+  "note": "Dubai-based tech talent company placing builders with technology teams; has posted Full Stack AI Engineer roles in Dubai"
+ },
+ {
+  "c": "UAE",
+  "org": "Tahawal AI Solutions",
+  "type": "Company",
+  "wa": "",
+  "email": "info@tahawal.ai",
+  "warn": "line",
+  "src": "https://tahawal.ai/careers",
+  "note": "Masdar City, Abu Dhabi generative AI solutions company; listed among UAE GenAI firms | Caveat: General inbox only, though it is shown on their careers page"
+ },
+ {
+  "c": "UAE",
+  "org": "HYVE AI Labs",
+  "type": "Company",
+  "wa": "971509141513",
+  "email": "ai@hyve.ae",
+  "warn": "line",
+  "src": "https://hyveailabs.com",
+  "note": "Dubai Silicon Oasis agentic AI studio building AI agents, MCP-connected systems and enterprise AI platforms; marked actively hiring on Wellfound | Caveat: Founded 2024 (young startup); the number is the company line on its site"
+ },
+ {
+  "c": "UAE",
+  "org": "Saal.ai",
+  "type": "Company",
+  "wa": "",
+  "email": "info@saal.ai",
+  "warn": "line",
+  "src": "https://saal.ai/contact",
+  "note": "Abu Dhabi sovereign AI and big-data platform company (CI Tower, Khalidiya); a strong fit for LLM/RAG engineers | Caveat: Email is obfuscated by Cloudflare on the contact page but is present in the page source"
+ },
+ {
+  "c": "UAE",
+  "org": "Xische and Co",
+  "type": "Company",
+  "wa": "",
+  "email": "careers@xische.freshteam.com",
+  "warn": "line",
+  "src": "https://xische.com/contact",
+  "note": "Dubai digital transformation and product agency (web, apps, platforms for government and enterprise) | Caveat: The careers address is a Freshteam ATS inbox, listed on their own contact page; hello@xische.com is the fallback"
+ },
+ {
+  "c": "UAE",
+  "org": "Gligx Technologies",
+  "type": "Company",
+  "wa": "971556375945",
+  "email": "info@gligx.com",
+  "warn": "line",
+  "src": "https://www.gligx.com/careers/",
+  "note": "Dubai (Al Qusais) software, mobile app, AI automation and chatbot company; careers page says it is building its Dubai tech team"
+ },
+ {
+  "c": "UAE",
+  "org": "TechGropse",
+  "type": "Company",
+  "wa": "971507629434",
+  "email": "hr@techgropse.com",
+  "warn": "line",
+  "src": "https://www.techgropse.com/career",
+  "note": "Dubai-HQ mobile app, web and multi-agent AI development firm; hires app and AI developers | Caveat: The careers page looks India-focused (India and Dubai offices); the WhatsApp number is the sales line"
+ },
+ {
+  "c": "UAE",
+  "org": "TalentBridge HR Consultancy",
+  "type": "Agency",
+  "wa": "",
+  "email": "jobs@talentbridge.ae",
+  "warn": "line",
+  "src": "https://talentbridge.ae/contact/",
+  "note": "UAE recruitment agency; has posted App Developer and Web/Mobile Software Engineer roles in Dubai for clients"
+ },
+ {
+  "c": "Oman",
+  "org": "Bahwan CyberTek",
+  "type": "Company",
+  "wa": "",
+  "email": "hr@bahwancybertek.com",
+  "warn": "line",
+  "src": "https://bahwancybertek.com/careers",
+  "note": "Muscat-headquartered IT services and digital transformation firm (AI, analytics, apps); hr@ is on its careers page | Caveat: Large group with offices in India and the US, so the Muscat role is not guaranteed"
+ },
+ {
+  "c": "Oman",
+  "org": "Wiya.ai",
+  "type": "Company",
+  "wa": "",
+  "email": "info@wiya.ai",
+  "warn": "line",
+  "src": "https://wiya.ai",
+  "note": "Omani AI startup for WhatsApp commerce and automation; has posted Senior Full Stack (Next.js, NestJS/Node, TypeScript) on-site in Muscat | Caveat: General inbox only"
+ },
+ {
+  "c": "Oman",
+  "org": "OGB Labs",
+  "type": "Company",
+  "wa": "96871110727",
+  "email": "hello@ogblabs.com",
+  "warn": "line",
+  "src": "https://ogblabs.com/contact",
+  "note": "Muscat web, e-commerce, apps and AI automation studio with teams in Dubai and Riyadh"
+ },
+ {
+  "c": "Oman",
+  "org": "Mesdac Solutions",
+  "type": "Company",
+  "wa": "",
+  "email": "info@mesdac.com",
+  "warn": "line",
+  "src": "https://mesdac.com",
+  "note": "Muscat web application, mobile app and e-commerce development plus digital marketing agency | Caveat: Small agency; the WhatsApp number may be a staff mobile, so email first"
+ },
+ {
+  "c": "Oman",
+  "org": "Onsor Technologies",
+  "type": "Company",
+  "wa": "96879020597",
+  "email": "Info@onsor.om",
+  "warn": "line",
+  "src": "https://onsor.om",
+  "note": "Knowledge Oasis Muscat Omani tech company; posted an on-site Full Stack Developer contract (6 months, extendable) | Caveat: Mainly a hardware brand (laptops, tablets); the full-stack role was a 6-month contract"
+ },
+ {
+  "c": "Saudi",
+  "org": "Qoyod",
+  "type": "Company",
+  "wa": "",
+  "email": "careers@qoyod.com",
+  "warn": "line",
+  "src": "https://qoyod.com/en/careers",
+  "note": "Saudi cloud accounting and ERP SaaS (Riyadh); hiring across Engineering, hybrid or remote from KSA, Jordan and Egypt | Caveat: Job board loads by JS; send a general CV to careers@ as the page invites"
+ },
+ {
+  "c": "Saudi",
+  "org": "Nana",
+  "type": "Company",
+  "wa": "",
+  "email": "careers@nana.sa",
+  "warn": "line",
+  "src": "https://nana.sa/careers",
+  "note": "Saudi grocery and delivery app, 500+ staff, 50+ open roles listed on its job board | Caveat: Delivery app; tech roles not named on the page, check hiring.nana.co/jobs"
+ },
+ {
+  "c": "Saudi",
+  "org": "Nuxera AI",
+  "type": "Company",
+  "wa": "966533070470",
+  "email": "contact@nuxera.ai",
+  "warn": "line",
+  "src": "https://www.nuxera.ai/contact",
+  "note": "Riyadh healthcare AI startup (SERA AI medical documentation); good GenAI fit | Caveat: Small startup with no careers page; the number is the company phone, WhatsApp not confirmed"
+ },
+ {
+  "c": "Saudi",
+  "org": "Tamkeen Technologies",
+  "type": "Company",
+  "wa": "",
+  "email": "info@tamkeentech.sa",
+  "warn": "line",
+  "src": "https://tamkeentech.sa/contact",
+  "note": "Riyadh IT company: Nawart SaaS products, cloud, cyber security, managed and professional services | Caveat: General inbox only; careers page exists on the site"
+ },
+ {
+  "c": "Saudi",
+  "org": "Lean Business Services",
+  "type": "Company",
+  "wa": "",
+  "email": "info@lean.sa",
+  "warn": "line",
+  "src": "https://lean.sa/contact",
+  "note": "Riyadh health-tech and Health AI platforms; careers page linked on the site | Caveat: PIF-backed digital health company; NOT Lean Technologies (already contacted); general inbox"
+ },
+ {
+  "c": "Saudi",
+  "org": "Brackets Technology",
+  "type": "Company",
+  "wa": "966547661877",
+  "email": "brackets@brackets-tech.com",
+  "warn": "line",
+  "src": "https://brackets-tech.com/contact",
+  "note": "Jeddah software house (77Media Digital Holding): systems, web and mobile apps, UI/UX, QA | Caveat: Only one company inbox; the number is the company phone, WhatsApp not confirmed"
+ },
+ {
+  "c": "Saudi",
+  "org": "Abwab Digital (Rasad)",
+  "type": "Company",
+  "wa": "966135101525",
+  "email": "info@abwabdigital.com",
+  "warn": "line",
+  "src": "https://www.abwabdigital.com/contact-us",
+  "note": "Khobar software house building SaaS platforms, client portals and web apps; advertised a React, Next.js and Node full-stack role on job boards | Caveat: WhatsApp is a landline number on wa.me; jobs page shows no openings right now"
+ },
+ {
+  "c": "Saudi",
+  "org": "Nadia Global",
+  "type": "Agency",
+  "wa": "966546282781",
+  "email": "contact@nadiaglobal.com",
+  "warn": "line",
+  "src": "https://nadia-me.com/contact-us",
+  "note": "Recruitment agency with a Riyadh office; recruits for an IT job category | Caveat: Shared inbox for all offices (UAE and Riyadh); the number is the Riyadh office phone"
+ },
+ {
+  "c": "Bahrain",
+  "org": "Aion Digital",
+  "type": "Company",
+  "wa": "97336009813",
+  "email": "info@aiondigital.com",
+  "warn": "line",
+  "src": "https://aiondigital.com/contact",
+  "note": "Digital banking platform company (Aion Rubix, eKYC, open banking, AI) | Caveat: Contact page lists the HQ in Riyadh, with offices in Bahrain, Kuwait and UAE; the Bahrain number is listed for Phone and WhatsApp"
+ },
+ {
+  "c": "Bahrain",
+  "org": "Space Tap",
+  "type": "Company",
+  "wa": "97339003361",
+  "email": "admin@spacetapbh.com",
+  "warn": "line",
+  "src": "https://spacetapbh.com",
+  "note": "Manama software house: Flutter and React Native apps, Laravel and Next.js web platforms, ERP and CRM | Caveat: Small agency; admin inbox only"
+ },
+ {
+  "c": "Bahrain",
+  "org": "INFORISE",
+  "type": "Company",
+  "wa": "",
+  "email": "info@inforiseit.com",
+  "warn": "line",
+  "src": "https://www.inforiseit.com/",
+  "note": "Manama Odoo Gold partner and IT services firm that also offers outsourcing and recruitment | Caveat: Odoo-focused; offices in Bahrain, Qatar and KSA; no careers page"
+ },
+ {
+  "c": "Bahrain",
+  "org": "Abdulaal IT Solutions",
+  "type": "Company",
+  "wa": "",
+  "email": "info@abdulaalit.com",
+  "warn": "line",
+  "src": "https://abdulaalit.com",
+  "note": "Bahrain IT company since 2010: Odoo and Zoho implementation, POS, CRM and ERP | Caveat: ERP and POS reseller-integrator; dev roles not advertised"
+ },
+ {
+  "c": "Bahrain",
+  "org": "Braxtone Group",
+  "type": "Company",
+  "wa": "",
+  "email": "info@braxtone.com",
+  "warn": "line",
+  "src": "https://www.braxtone.com/careers",
+  "note": "Manama-based insurance, claims and advisory group with a Digital division; advertised an AI Engineer role in Manama | Caveat: Insurance services group; the AI Engineer role (Manama) was seen on job boards, not on its careers page"
+ }
+]
