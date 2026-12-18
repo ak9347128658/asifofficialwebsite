@@ -1,0 +1,422 @@
+[
+ {
+  "c": "Qatar",
+  "org": "Blink22",
+  "type": "Company",
+  "wa": "",
+  "email": "info@blink22.com",
+  "warn": "General inbox; HQ Dubai, Doha office at QFC Tower 1, much of the engineering team is in Egypt; no phone found",
+  "src": "https://www.blink22.com/careers/",
+  "note": "Software/AI product studio (web, mobile, AI platforms); careers page lists 16 openings incl. Software Engineer, Senior Backend Engineer, Mobile Software Engineer"
+ },
+ {
+  "c": "Qatar",
+  "org": "Genix Technology",
+  "type": "Company",
+  "wa": "97455658877",
+  "email": "info@genixtechnology.com",
+  "warn": "General inbox; careers page has no listed openings",
+  "src": "https://genixtechnology.com/careers/",
+  "note": "Doha IT solutions, web design and digital marketing firm (also runs a dental AI product); has a careers page"
+ },
+ {
+  "c": "Qatar",
+  "org": "Cherry InfoTech",
+  "type": "Company",
+  "wa": "97470277870",
+  "email": "info@cherry.qa",
+  "warn": "General inbox; second mobile +974 50516334 also listed on site",
+  "src": "https://cherry.qa/",
+  "note": "Qatar web and app development, edtech/VR and IT staffing firm (hires developers for client teams)"
+ },
+ {
+  "c": "Qatar",
+  "org": "Codea Qatar (Codea Tech)",
+  "type": "Company",
+  "wa": "97430623256",
+  "email": "info@codeatech.com",
+  "warn": "General inbox; group also has India/UK offices",
+  "src": "https://www.codeaqatar.com/contact-us/",
+  "note": "Doha web app design and development company"
+ },
+ {
+  "c": "Qatar",
+  "org": "Capital Technology Solutions",
+  "type": "Company",
+  "wa": "",
+  "email": "info@capitaltechnologysolutions.com",
+  "warn": "General inbox; only number is landline +974 44550056; more infrastructure/security integrator than software house",
+  "src": "https://www.capitaltechnologysolutions.com/careers/",
+  "note": "Doha system integrator for digital transformation (Vision 2030 projects); has a careers page"
+ },
+ {
+  "c": "Qatar",
+  "org": "iBusiness International Solutions",
+  "type": "Company",
+  "wa": "",
+  "email": "info@ibusiness.qa",
+  "warn": "General inbox; phone +974 4411 4482 is a landline (not WhatsApp)",
+  "src": "https://www.ibusiness.qa/ContactUs.html",
+  "note": "Doha software and business solutions company (D-Ring Road)"
+ },
+ {
+  "c": "Qatar",
+  "org": "MMH Technologies",
+  "type": "Company",
+  "wa": "97466178767",
+  "email": "info@mmhtechnologies.com",
+  "warn": "General inbox shared across offices; HQ in Canada, Doha is a branch",
+  "src": "https://mmhtechnologies.com/contact/",
+  "note": "Mobile app and digital solutions firm with Doha office"
+ },
+ {
+  "c": "Qatar",
+  "org": "Space Crescent",
+  "type": "Company",
+  "wa": "97433004161",
+  "email": "info@spacecrescent.com",
+  "warn": "General inbox; small game studio, so a weaker fit for full-stack/GenAI",
+  "src": "https://spacecrescent.com/",
+  "note": "Indie game and interactive app development studio in Doha"
+ },
+ {
+  "c": "Kuwait",
+  "org": "InfoGlobe Information Technology",
+  "type": "Company",
+  "wa": "96551306333",
+  "email": "info@infoglobe.com.kw",
+  "warn": "General inbox; landline +965 2247 3398 also listed",
+  "src": "https://infoglobe.com.kw/",
+  "note": "Kuwait document digitization and on-premise AI (Arabic/English document reading, classification, extraction); strong GenAI fit"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Cresentrix Solutions",
+  "type": "Company",
+  "wa": "96567699891",
+  "email": "careers@cresentrix.com",
+  "warn": "Also hello@cresentrix.com.kw; company also has India and UAE offices",
+  "src": "https://cresentrix.com/careers",
+  "note": "AI products and IT services: custom software, AI/ML, web and mobile apps; dedicated careers page"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Gavan Tech",
+  "type": "Company",
+  "wa": "96550872712",
+  "email": "info@gavan-tech.com",
+  "warn": "General inbox; small agency",
+  "src": "https://gavan-tech.com/",
+  "note": "Kuwaiti web, e-commerce (KNET integration) and iOS/Android app development company"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Innova Solutions",
+  "type": "Company",
+  "wa": "96596644974",
+  "email": "hello@innovasolution.net",
+  "warn": "General inbox; not the same firm as Innova Integrated Solutions",
+  "src": "https://innovasolution.net/",
+  "note": "Kuwait software company: ERP, POS, salon, van-sales and restaurant management systems"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Innova Integrated Solutions",
+  "type": "Company",
+  "wa": "96597966422",
+  "email": "info@innova.com.kw",
+  "warn": "General inbox (careers page lists only this); also sales@innova.com.kw",
+  "src": "https://www.innova.com.kw/careers/",
+  "note": "Kuwait enterprise tech integrator: software, GIS, web and mobile development, automation; has careers page"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Branders Pro",
+  "type": "Company",
+  "wa": "96550536063",
+  "email": "info@branderspro.com",
+  "warn": "General inbox; web design/dev agency, more front-end/web than AI",
+  "src": "https://branderspro.com/",
+  "note": "Kuwait web design and development agency (award-winning)"
+ },
+ {
+  "c": "UAE",
+  "org": "Polynome",
+  "type": "Company",
+  "wa": "971522532178",
+  "email": "info@polynome.ai",
+  "warn": "General inbox; number is on contact page (mobile format, WhatsApp not confirmed)",
+  "src": "https://polynome.ai/contact",
+  "note": "Abu Dhabi AI/LLM company (AI products and events); strong GenAI fit, no public dev posting found"
+ },
+ {
+  "c": "UAE",
+  "org": "GSS Tech Group",
+  "type": "Company",
+  "wa": "",
+  "email": "info@gsstechgroup.com",
+  "warn": "General inbox; only listed number +97144227520 is a Dubai landline",
+  "src": "https://gsstechgroup.com/contact",
+  "note": "Dubai fintech software (payments, open finance, core banking); active Workable posts for Senior Full Stack Engineer (React/Node, GenAI) at apply.workable.com/gsstech-group"
+ },
+ {
+  "c": "UAE",
+  "org": "Phaedra Solutions",
+  "type": "Company",
+  "wa": "971501306417",
+  "email": "hello@phaedrasolutions.com",
+  "warn": "General inbox; US/Pakistan delivery with Dubai office",
+  "src": "https://phaedrasolutions.com",
+  "note": "AI-first digital engineering firm (GenAI, LLM, React/Node); good fit for Full-Stack + GenAI"
+ },
+ {
+  "c": "UAE",
+  "org": "Arpatech",
+  "type": "Company",
+  "wa": "971551200519",
+  "email": "careers@arpatech.com",
+  "warn": "Pakistan-headquartered; UAE mobile on homepage/contact, WhatsApp not confirmed",
+  "src": "https://arpatech.com/careers",
+  "note": "IT solutions and AI automation software house (web, e-commerce, React/Node); careers@ on careers page"
+ },
+ {
+  "c": "UAE",
+  "org": "Cubix",
+  "type": "Company",
+  "wa": "",
+  "email": "hr@cubixlabs.com",
+  "warn": "Email domain cubixlabs.com differs from site cubix.co; offices Dubai/Karachi/USA; no UAE mobile found",
+  "src": "https://cubix.co/careers",
+  "note": "App/game/AI software house; careers page invites developers to email resumes to hr@"
+ },
+ {
+  "c": "UAE",
+  "org": "Junkies Coder",
+  "type": "Company",
+  "wa": "971507295075",
+  "email": "info@junkiescoder.com",
+  "warn": "General inbox; India-linked delivery with Dubai presence",
+  "src": "https://junkiescoder.com",
+  "note": "Mobile/web app and GenAI super-app developer (React, Next.js, Node, LLM)"
+ },
+ {
+  "c": "UAE",
+  "org": "Dicetek LLC",
+  "type": "Company",
+  "wa": "",
+  "email": "info@dicetekuae.com",
+  "warn": "Listed as sales inquiry inbox; Dubai/Abu Dhabi numbers are landlines; jobs via dicetek.talentrecruit.com",
+  "src": "https://www.dicetek.net/contact/",
+  "note": "Dubai IT consultancy/services (banking clients); frequently posts Full Stack (.NET/Angular) and dev roles"
+ },
+ {
+  "c": "UAE",
+  "org": "Mobiweb",
+  "type": "Company",
+  "wa": "971589589071",
+  "email": "hello@mobiweb.ai",
+  "warn": "General inbox; email domain .ai differs from site mobiweb.ae",
+  "src": "https://mobiweb.ae",
+  "note": "Dubai custom mobile/web, AI and Shopify development agency (React, Flutter, LLM)"
+ },
+ {
+  "c": "UAE",
+  "org": "AppStudio",
+  "type": "Company",
+  "wa": "971567704004",
+  "email": "hello@appstudio.ae",
+  "warn": "General inbox; WhatsApp not confirmed",
+  "src": "https://appstudio.ae",
+  "note": "Abu Dhabi digital transformation / AI and app development company; has careers page"
+ },
+ {
+  "c": "Oman",
+  "org": "Ofoq Modern Technology",
+  "type": "Company",
+  "wa": "96893674172",
+  "email": "info@ofoq.om",
+  "warn": "General inbox",
+  "src": "https://ofoq.om",
+  "note": "Muscat blockchain and software company: AI agents, KYC/KYB, PropTech, Web3, enterprise software (React/Node)"
+ },
+ {
+  "c": "Oman",
+  "org": "Codenzic",
+  "type": "Company",
+  "wa": "96875074541",
+  "email": "info@codenzic.com",
+  "warn": "General inbox; India-linked (also lists +96872406167 and a UAE number)",
+  "src": "https://codenzic.com",
+  "note": "Custom software, SaaS, ERP/CRM/POS and AI automation company serving Oman/GCC; has careers section"
+ },
+ {
+  "c": "Oman",
+  "org": "Donusoft",
+  "type": "Company",
+  "wa": "96895342515",
+  "email": "info@donusoft.com",
+  "warn": "General inbox; niche (industrial/embedded) software",
+  "src": "https://donusoft.com",
+  "note": "Muscat software for vision inspection, equipment monitoring and connected devices; AI-related"
+ },
+ {
+  "c": "Oman",
+  "org": "Evoqins",
+  "type": "Company",
+  "wa": "96896981514",
+  "email": "connect@evoqins.com",
+  "warn": "General inbox; India-headquartered with Muscat office (2316 Way, Muscat); WhatsApp not confirmed",
+  "src": "https://evoqins.com/contact",
+  "note": "Software development company (React, Next.js, Node, Python, AI); has careers page"
+ },
+ {
+  "c": "Oman",
+  "org": "Nuqta Creative House",
+  "type": "Company",
+  "wa": "96892738030",
+  "email": "hello@nuqta.cc",
+  "warn": "Creative agency; email domain .cc differs from site; listed roles read like placeholders",
+  "src": "https://nuqta.om/careers",
+  "note": "Muscat creative/digital agency; careers page lists Freelance Developer (Muscat) among openings"
+ },
+ {
+  "c": "Oman",
+  "org": "GulfCyberTech E-Solutions",
+  "type": "Company",
+  "wa": "",
+  "email": "Info@gulfcybertech.com",
+  "warn": "General inbox; no phone found on site",
+  "src": "https://gctoman.com",
+  "note": "Muscat web/mobile app, BI and AI development company since 2003 (ASP.NET, gov e-services)"
+ },
+ {
+  "c": "Saudi",
+  "org": "Tqnia IT",
+  "type": "Company",
+  "wa": "966565515077",
+  "email": "hr@tqniait.com",
+  "warn": "hr@ is labelled 'التوظيف' (recruitment) in the site footer; mobile is the main contact line (WhatsApp not confirmed)",
+  "src": "https://tqnia.me",
+  "note": "Riyadh (Al Sahafa) software house: web/mobile apps and custom systems; no specific dev opening seen"
+ },
+ {
+  "c": "Saudi",
+  "org": "Hollat",
+  "type": "Company",
+  "wa": "966553857560",
+  "email": "info@hollat.net",
+  "warn": "general inbox; WhatsApp number is from the site's chat widget (sales/support)",
+  "src": "https://hollat.net",
+  "note": "Riyadh SaaS product company (CRM and ticket management platform); no open role listed"
+ },
+ {
+  "c": "Saudi",
+  "org": "SIHAMCO",
+  "type": "Company",
+  "wa": "966554431610",
+  "email": "talent.acquisition@sihamco.com",
+  "warn": "mobile is listed on the contact page but WhatsApp not confirmed; tech is in-house (events/entertainment company), not a software house",
+  "src": "https://sihamco.com/contact",
+  "note": "Jeddah events/entertainment group (Riyadh and Jeddah Seasons) with its own tech team; posted Junior Software Developer and Mobile App Engineer Team Lead on Workable (apply.workable.com/sihamco)"
+ },
+ {
+  "c": "Saudi",
+  "org": "AFAQY",
+  "type": "Company",
+  "wa": "",
+  "email": "info@afaqy.com",
+  "warn": "general inbox (riyadh@afaqy.com also listed); only 9200 unified number, no mobile",
+  "src": "https://afaqy.com/careers",
+  "note": "Riyadh IoT/telematics SaaS (fleet tracking, smart parking); careers page says 'Join our IoT engineering team - Hiring'"
+ },
+ {
+  "c": "Saudi",
+  "org": "Penny Software",
+  "type": "Company",
+  "wa": "",
+  "email": "info@penny.co",
+  "warn": "general inbox; no phone on site; check the role date on penny.co/careers before citing it",
+  "src": "https://penny.co",
+  "note": "Riyadh procurement/source-to-pay SaaS; careers page lists a Senior Backend Development Engineer (Saudi/Bahrain/Remote)"
+ },
+ {
+  "c": "Saudi",
+  "org": "Arab Sea Information Systems",
+  "type": "Company",
+  "wa": "",
+  "email": "info@arabsea.com",
+  "warn": "general inbox (branch inboxes such as jeddah@arabsea.com also listed); no mobile found",
+  "src": "https://arabsea.com/contact-us",
+  "note": "Riyadh ERP/software house with branches across KSA; developer roles appear on Sabbar"
+ },
+ {
+  "c": "Saudi",
+  "org": "Tazamun",
+  "type": "Company",
+  "wa": "",
+  "email": "info@tazamun.com.sa",
+  "warn": "general inbox; only 9200 14506 unified number",
+  "src": "https://tazamun.com.sa",
+  "note": "Jeddah tech firm: software solutions, AI, VR, cybersecurity; jobs posted on Sabbar"
+ },
+ {
+  "c": "Saudi",
+  "org": "uTrust",
+  "type": "Company",
+  "wa": "",
+  "email": "info@utrust.sa",
+  "warn": "general inbox; +966112699918 is a Riyadh landline; niche biometrics product, so a weaker fit",
+  "src": "https://utrust.sa",
+  "note": "Riyadh biometric/digital-identity software (fingerprint SDK, ABIS, face recognition); has posted mobile app developer roles"
+ },
+ {
+  "c": "Bahrain",
+  "org": "AppCOMS",
+  "type": "Company",
+  "wa": "97338326369",
+  "email": "info@appcoms.com",
+  "warn": "general inbox; the site says 'WhatsApp +973 3832 6369', but it is a sales/support line",
+  "src": "https://appcoms.com",
+  "note": "Manama ERP/POS SaaS platform for Bahrain and the GCC; no open role listed"
+ },
+ {
+  "c": "Bahrain",
+  "org": "Mast Information Technology",
+  "type": "Company",
+  "wa": "97336333449",
+  "email": "info@mast-it.com",
+  "warn": "general inbox; mobile is the main site contact (has a WhatsApp share link but WhatsApp not confirmed)",
+  "src": "https://mast-it.com/contact-us",
+  "note": "Bahrain Odoo/ERP, POS, HR-payroll and AI-automation partner; jobs page lists 'Odoo Developers - 2 open positions' (Python)"
+ },
+ {
+  "c": "Bahrain",
+  "org": "Crayo Tech",
+  "type": "Company",
+  "wa": "97338126828",
+  "email": "info@crayotech.com",
+  "warn": "general inbox (sales@ also listed); mobile is the company's main line",
+  "src": "https://crayotech.com/contact",
+  "note": "Manama (AlHoora) web, software and mobile development company with KSA/India offices; site has a 'Join the Team' section"
+ },
+ {
+  "c": "Bahrain",
+  "org": "424Digital Solutions",
+  "type": "Company",
+  "wa": "97336161012",
+  "email": "hello@424digital.com",
+  "warn": "small agency; general inbox; the number has a wa.me link on the site",
+  "src": "https://424digital.com",
+  "note": "Manama agency: web development, app development, social media, photo/video; no open role listed"
+ },
+ {
+  "c": "Bahrain",
+  "org": "Sadeed Technology and Business Solutions",
+  "type": "Company",
+  "wa": "",
+  "email": "info@sadeedtech.com",
+  "warn": "general inbox (Cloudflare-obfuscated on the page, decoded); +97317777910 is a landline",
+  "src": "https://sadeedtech.com/contact-us",
+  "note": "Umm Al Hassam ERP vendor (XSeen ERP) plus custom software; jobs page has Sr. DevOps Engineer and sales roles (sadeedtech.com/category/jobs/)"
+ }
+]

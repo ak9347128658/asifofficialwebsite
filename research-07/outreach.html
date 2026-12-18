@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gulf Outreach Round 7</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --ink:#0f1f3d; --muted:#5b6475; --line:#e3e6ee; --blue:#2550d8; --green:#1f9d55; --done:#eef7f1; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1420; --card:#171e2e; --ink:#e8ecf5; --muted:#98a2b8; --line:#2a3348; --blue:#7c9bff; --green:#4cc38a; --done:#15281f; --warn:#f0a35a; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, Segoe UI, sans-serif; }
+  main { max-width:1060px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { margin:0 0 4px; font-size:24px; }
+  p.sub { margin:0 0 16px; color:var(--muted); }
+  .note { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:8px; padding:12px 14px; margin:0 0 16px; color:var(--muted); }
+  .note b { color:var(--ink); }
+  .filters { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .filters button { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:6px 12px; border-radius:999px; cursor:pointer; font:inherit; font-size:13px; }
+  .filters button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  tr.done td { background:var(--done); }
+  .org { font-weight:600; }
+  .meta { color:var(--muted); font-size:13px; }
+  .warn { color:var(--warn); font-size:12px; display:block; font-weight:500; }
+  a.btn { display:inline-block; padding:6px 10px; margin:2px 4px 2px 0; border-radius:6px; color:#fff; text-decoration:none; font-size:13px; font-weight:600; white-space:nowrap; }
+  a.wa { background:var(--green); }
+  a.gm { background:var(--blue); }
+  label { cursor:pointer; white-space:nowrap; font-size:13px; }
+  @media (max-width:640px) { th:nth-child(2), td:nth-child(2) { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gulf recruiter outreach — round 6</h1>
+  <p class="sub">Click a button, check the message, press <b>Send</b>, then tick the row. Ticks are saved in this browser only.</p>
+  <div class="note">
+    <b>WhatsApp</b> numbers here are mobiles the companies published themselves. Rows marked ⚠️ are general or sales lines, or come from a source I couldn't fully check. For those, the message asks whether they accept CVs.<br>
+    <b>Gmail</b> buttons open a draft in <b>ak2311581@gmail.com</b>.<br>
+    <b>Never pay any "recruiter" a fee.</b>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="wrap">
+  <table>
+    <thead><tr><th>Done</th><th>Country</th><th>Contact</th><th>Reach out</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  </div>
+</main>
+
+<script>
+const GMAIL = "ak2311581@gmail.com";
+const LINKS =
+`Portfolio: https://www.asifkhanofficial.in
+CV (PDF): https://www.asifkhanofficial.in/assets/Asif-Khan-Resume.pdf
+LinkedIn: https://www.linkedin.com/in/asif-khan-31b7a8187
+GitHub: https://github.com/ak9347128658`;
+
+// country -> city used in messages
+const CITY = { Qatar:"Doha", UAE:"Dubai", Saudi:"Riyadh", Kuwait:"Kuwait City", Bahrain:"Manama", Oman:"Muscat" };
+
+// type: Agency | Company ; warn: optional caution text
+const contacts = [
+  {"c":"Qatar","org":"Blink22","type":"Company","wa":"","email":"info@blink22.com","warn":"General inbox; HQ Dubai, Doha office at QFC Tower 1, much of the engineering team is in Egypt; no phone found"},
+  {"c":"Qatar","org":"Genix Technology","type":"Company","wa":"97455658877","email":"info@genixtechnology.com","warn":"General inbox; careers page has no listed openings"},
+  {"c":"Qatar","org":"Cherry InfoTech","type":"Company","wa":"97470277870","email":"info@cherry.qa","warn":"General inbox; second mobile +974 50516334 also listed on site"},
+  {"c":"Qatar","org":"Codea Qatar (Codea Tech)","type":"Company","wa":"97430623256","email":"info@codeatech.com","warn":"General inbox; group also has India/UK offices"},
+  {"c":"Qatar","org":"Capital Technology Solutions","type":"Company","wa":"","email":"info@capitaltechnologysolutions.com","warn":"General inbox; only number is landline +974 44550056; more infrastructure/security integrator than software house"},
+  {"c":"Qatar","org":"iBusiness International Solutions","type":"Company","wa":"","email":"info@ibusiness.qa","warn":"General inbox; phone +974 4411 4482 is a landline (not WhatsApp)"},
+  {"c":"Qatar","org":"MMH Technologies","type":"Company","wa":"97466178767","email":"info@mmhtechnologies.com","warn":"General inbox shared across offices; HQ in Canada, Doha is a branch"},
+  {"c":"Qatar","org":"Space Crescent","type":"Company","wa":"97433004161","email":"info@spacecrescent.com","warn":"General inbox; small game studio, so a weaker fit for full-stack/GenAI"},
+  {"c":"Kuwait","org":"InfoGlobe Information Technology","type":"Company","wa":"96551306333","email":"info@infoglobe.com.kw","warn":"General inbox; landline +965 2247 3398 also listed"},
+  {"c":"Kuwait","org":"Cresentrix Solutions","type":"Company","wa":"96567699891","email":"careers@cresentrix.com","warn":"Also hello@cresentrix.com.kw; company also has India and UAE offices"},
+  {"c":"Kuwait","org":"Gavan Tech","type":"Company","wa":"96550872712","email":"info@gavan-tech.com","warn":"General inbox; small agency"},
+  {"c":"Kuwait","org":"Innova Solutions","type":"Company","wa":"96596644974","email":"hello@innovasolution.net","warn":"General inbox; not the same firm as Innova Integrated Solutions"},
+  {"c":"Kuwait","org":"Innova Integrated Solutions","type":"Company","wa":"96597966422","email":"info@innova.com.kw","warn":"General inbox (careers page lists only this); also sales@innova.com.kw"},
+  {"c":"Kuwait","org":"Branders Pro","type":"Company","wa":"96550536063","email":"info@branderspro.com","warn":"General inbox; web design/dev agency, more front-end/web than AI"},
+  {"c":"UAE","org":"Polynome","type":"Company","wa":"971522532178","email":"info@polynome.ai","warn":"General inbox; number is on contact page (mobile format, WhatsApp not confirmed)"},
+  {"c":"UAE","org":"GSS Tech Group","type":"Company","wa":"","email":"info@gsstechgroup.com","warn":"General inbox; only listed number +97144227520 is a Dubai landline"},
+  {"c":"UAE","org":"Phaedra Solutions","type":"Company","wa":"971501306417","email":"hello@phaedrasolutions.com","warn":"General inbox; US/Pakistan delivery with Dubai office"},
+  {"c":"UAE","org":"Arpatech","type":"Company","wa":"971551200519","email":"careers@arpatech.com","warn":"Pakistan-headquartered; UAE mobile on homepage/contact, WhatsApp not confirmed"},
+  {"c":"UAE","org":"Cubix","type":"Company","wa":"","email":"hr@cubixlabs.com","warn":"Email domain cubixlabs.com differs from site cubix.co; offices Dubai/Karachi/USA; no UAE mobile found"},
+  {"c":"UAE","org":"Junkies Coder","type":"Company","wa":"971507295075","email":"info@junkiescoder.com","warn":"General inbox; India-linked delivery with Dubai presence"},
+  {"c":"UAE","org":"Dicetek LLC","type":"Company","wa":"","email":"info@dicetekuae.com","warn":"Listed as sales inquiry inbox; Dubai/Abu Dhabi numbers are landlines; jobs via dicetek.talentrecruit.com"},
+  {"c":"UAE","org":"Mobiweb","type":"Company","wa":"971589589071","email":"hello@mobiweb.ai","warn":"General inbox; email domain .ai differs from site mobiweb.ae"},
+  {"c":"UAE","org":"AppStudio","type":"Company","wa":"971567704004","email":"hello@appstudio.ae","warn":"General inbox; WhatsApp not confirmed"},
+  {"c":"Oman","org":"Ofoq Modern Technology","type":"Company","wa":"96893674172","email":"info@ofoq.om","warn":"General inbox"},
+  {"c":"Oman","org":"Codenzic","type":"Company","wa":"96875074541","email":"info@codenzic.com","warn":"General inbox; India-linked (also lists +96872406167 and a UAE number)"},
+  {"c":"Oman","org":"Donusoft","type":"Company","wa":"96895342515","email":"info@donusoft.com","warn":"General inbox; niche (industrial/embedded) software"},
+  {"c":"Oman","org":"Evoqins","type":"Company","wa":"96896981514","email":"connect@evoqins.com","warn":"General inbox; India-headquartered with Muscat office (2316 Way, Muscat); WhatsApp not confirmed"},
+  {"c":"Oman","org":"Nuqta Creative House","type":"Company","wa":"96892738030","email":"hello@nuqta.cc","warn":"Creative agency; email domain .cc differs from site; listed roles read like placeholders"},
+  {"c":"Oman","org":"GulfCyberTech E-Solutions","type":"Company","wa":"","email":"Info@gulfcybertech.com","warn":"General inbox; no phone found on site"},
+  {"c":"Saudi","org":"Tqnia IT","type":"Company","wa":"966565515077","email":"hr@tqniait.com","warn":"hr@ is labelled 'التوظيف' (recruitment) in the site footer; mobile is the main contact line (WhatsApp not confirmed)"},
+  {"c":"Saudi","org":"Hollat","type":"Company","wa":"966553857560","email":"info@hollat.net","warn":"general inbox; WhatsApp number is from the site's chat widget (sales/support)"},
+  {"c":"Saudi","org":"SIHAMCO","type":"Company","wa":"966554431610","email":"talent.acquisition@sihamco.com","warn":"mobile is listed on the contact page but WhatsApp not confirmed; tech is in-house (events/entertainment company), not a software house"},
+  {"c":"Saudi","org":"AFAQY","type":"Company","wa":"","email":"info@afaqy.com","warn":"general inbox (riyadh@afaqy.com also listed); only 9200 unified number, no mobile"},
+  {"c":"Saudi","org":"Penny Software","type":"Company","wa":"","email":"info@penny.co","warn":"general inbox; no phone on site; check the role date on penny.co/careers before citing it"},
+  {"c":"Saudi","org":"Arab Sea Information Systems","type":"Company","wa":"","email":"info@arabsea.com","warn":"general inbox (branch inboxes such as jeddah@arabsea.com also listed); no mobile found"},
+  {"c":"Saudi","org":"Tazamun","type":"Company","wa":"","email":"info@tazamun.com.sa","warn":"general inbox; only 9200 14506 unified number"},
+  {"c":"Saudi","org":"uTrust","type":"Company","wa":"","email":"info@utrust.sa","warn":"general inbox; +966112699918 is a Riyadh landline; niche biometrics product, so a weaker fit"},
+  {"c":"Bahrain","org":"AppCOMS","type":"Company","wa":"97338326369","email":"info@appcoms.com","warn":"general inbox; the site says 'WhatsApp +973 3832 6369', but it is a sales/support line"},
+  {"c":"Bahrain","org":"Mast Information Technology","type":"Company","wa":"97336333449","email":"info@mast-it.com","warn":"general inbox; mobile is the main site contact (has a WhatsApp share link but WhatsApp not confirmed)"},
+  {"c":"Bahrain","org":"Crayo Tech","type":"Company","wa":"97338126828","email":"info@crayotech.com","warn":"general inbox (sales@ also listed); mobile is the company's main line"},
+  {"c":"Bahrain","org":"424Digital Solutions","type":"Company","wa":"97336161012","email":"hello@424digital.com","warn":"small agency; general inbox; the number has a wa.me link on the site"},
+  {"c":"Bahrain","org":"Sadeed Technology and Business Solutions","type":"Company","wa":"","email":"info@sadeedtech.com","warn":"general inbox (Cloudflare-obfuscated on the page, decoded); +97317777910 is a landline"},
+];
+
+const general = c => (c.warn || "").includes("line");
+
+function waText(c) {
+  const city = CITY[c.c];
+  const ask = general(c)
+    ? `Do you accept CVs for software engineering roles? If so, could you share the right contact?`
+    : `Could you please share the right contact in your ${c.type === "Agency" ? "technology recruitment team" : "HR / Talent Acquisition team"} so I can send my CV?`;
+  return `Hello ${c.org} team,
+
+I'm Asif Khan, a Full-Stack & Generative AI Engineer from India with 4+ years' experience (React/Next.js, Node.js/NestJS, Python/FastAPI, AWS, AI agents). I'm looking for software engineering roles in ${c.c === "Saudi" ? "Saudi Arabia" : c.c} and am ready to relocate to ${city}.
+
+${ask}
+
+${LINKS}
+
+Thank you!`;
+}
+
+function subject(c) {
+  return c.org === "IT Solutions Qatar"
+    ? "Career application - Full-Stack & GenAI Engineer (4+ yrs)"
+    : `Full-Stack & GenAI Engineer (4+ yrs) | Open to relocate to ${CITY[c.c]}`;
+}
+
+function mailBody(c) {
+  const country = c.c === "Saudi" ? "Saudi Arabia" : c.c;
+  const ask = c.type === "Agency"
+    ? `I would be grateful if you could consider me for any current or upcoming software / AI engineering roles with your ${country} clients.`
+    : "I would be grateful if you could consider me, or forward my profile to your HR / Talent Acquisition team, for any software or AI engineering openings.";
+  return `Dear ${c.org} team,
+
+I'm Asif Khan, a Full-Stack & Generative AI Engineer with 4+ years of experience building production SaaS, and I'm looking to relocate to ${CITY[c.c]}, ${country}.
+
+- Currently at Kavion.ai building KOTA, a Python AI agent that sets up and tests software projects end to end
+- Frontend: React, Next.js, React Native
+- Backend: Node.js, NestJS, Python (FastAPI, Django), REST & microservices
+- Data & Cloud: PostgreSQL, MongoDB, Redis, AWS (Lambda, Step Functions, S3, SQS), Terraform, Docker
+- Generative AI: AI agents, RAG, MCP, OpenAI Agent SDK
+- Author of 3 open-source PyPI libraries and 2 live products
+
+${ask}
+
+${LINKS}
+
+Location: India | Ready to relocate | Available for online interviews
+
+Kind regards,
+Asif Khan
+${GMAIL}`;
+}
+
+const enc = encodeURIComponent;
+const key = c => "r7done:" + c.org;
+const get = k => { try { return localStorage.getItem(k) === "1"; } catch { return false; } };
+const set = (k, v) => { try { localStorage.setItem(k, v ? "1" : "0"); } catch {} };
+
+const tbody = document.getElementById("rows");
+for (const c of contacts) {
+  const tr = document.createElement("tr");
+  tr.dataset.country = c.c;
+  if (get(key(c))) tr.className = "done";
+  let btns = "";
+  if (c.wa) btns += `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${c.wa}?text=${enc(waText(c))}">WhatsApp +${c.wa}</a>`;
+  if (c.email) {
+    const url = `https://mail.google.com/mail/?authuser=${enc(GMAIL)}&view=cm&fs=1&to=${enc(c.email)}&su=${enc(subject(c))}&body=${enc(mailBody(c))}`;
+    btns += `<a class="btn gm" target="_blank" rel="noopener" href="${url}">Gmail → ${c.email}</a>`;
+  }
+  tr.innerHTML = `<td><label><input type="checkbox" ${get(key(c)) ? "checked" : ""}> sent</label></td>
+    <td class="meta">${c.c}</td>
+    <td><span class="org">${c.org}</span> <span class="meta">· ${c.type}</span>${c.warn ? `<span class="warn">${c.warn}</span>` : ""}</td>
+    <td>${btns}</td>`;
+  tr.querySelector("input").addEventListener("change", e => {
+    set(key(c), e.target.checked);
+    tr.className = e.target.checked ? "done" : "";
+  });
+  tbody.appendChild(tr);
+}
+
+const filters = document.getElementById("filters");
+["All", ...Object.keys(CITY)].forEach(name => {
+  const b = document.createElement("button");
+  const n = name === "All" ? contacts.length : contacts.filter(c => c.c === name).length;
+  b.textContent = `${name} (${n})`;
+  if (name === "All") b.className = "on";
+  b.onclick = () => {
+    filters.querySelectorAll("button").forEach(x => x.className = "");
+    b.className = "on";
+    tbody.querySelectorAll("tr").forEach(tr => tr.style.display = (name === "All" || tr.dataset.country === name) ? "" : "none");
+  };
+  filters.appendChild(b);
+});
+</script>
+</body>
+</html>
