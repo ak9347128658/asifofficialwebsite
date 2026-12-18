@@ -1,0 +1,432 @@
+[
+ {
+  "c": "Qatar",
+  "org": "QAI Lab",
+  "type": "Company",
+  "wa": "97470079146",
+  "email": "contact@qailab.qa",
+  "warn": "No careers page; email is in page source and shown via the contact section",
+  "src": "https://qailab.qa/",
+  "note": "Doha AI and software studio building custom software, AI systems and SaaS for Gulf clients; was reported hiring a Full-Stack Software Engineer and open to relocation"
+ },
+ {
+  "c": "Qatar",
+  "org": "Qatar Computer Services (QCS)",
+  "type": "Company",
+  "wa": "",
+  "email": "hr@qcs-qatar.com",
+  "warn": "",
+  "src": "https://www.qcs-qatar.com/careers",
+  "note": "Doha IT services and digital transformation company; careers page lists a Senior Full Stack Engineer role (closes 31 Dec 2026), apply by CV to hr@"
+ },
+ {
+  "c": "Qatar",
+  "org": "Codes and Colors Q",
+  "type": "Company",
+  "wa": "",
+  "email": "info@codesncolors.com",
+  "warn": "Phone on site is a landline (97444954905), so no WhatsApp given",
+  "src": "http://codesncolors.com/",
+  "note": "Doha Odoo Gold Partner (Al Sadd) doing ERP implementation and custom development; fits Python/Odoo and web dev"
+ },
+ {
+  "c": "Qatar",
+  "org": "Top Cliff Consultancy",
+  "type": "Company",
+  "wa": "97470100950",
+  "email": "info@topcliffconsultancy.com",
+  "warn": "",
+  "src": "https://www.topcliffconsultancy.com/contact-us",
+  "note": "Doha Odoo partner and IT consultancy (Al Nasr); ERP implementation and customisation, Python-based development"
+ },
+ {
+  "c": "Qatar",
+  "org": "Zartek Qatar",
+  "type": "Company",
+  "wa": "",
+  "email": "info@zartek.qa",
+  "warn": "India-headquartered (Kochi) firm with a Doha office in West Bay; site phones are Canada/India numbers",
+  "src": "https://www.zartek.qa/",
+  "note": "Web and mobile app development company with a Doha office; builds custom web/mobile apps for Qatar clients"
+ },
+ {
+  "c": "Qatar",
+  "org": "Acugence",
+  "type": "Company",
+  "wa": "",
+  "email": "info@acugence.qa",
+  "warn": "Careers page exists but lists no specific dev role; site phones are landline/mobile, not marked WhatsApp",
+  "src": "https://acugence.qa/",
+  "note": "Doha technology solutions provider: Odoo ERP, Acugence AI, data analytics, websites and apps, own SaaS products (Dr. Sales, OfficeKit)"
+ },
+ {
+  "c": "Qatar",
+  "org": "AI Qatar",
+  "type": "Company",
+  "wa": "",
+  "email": "info@aiqatar.qa",
+  "warn": "Small JS site with little detail; phone not shown on site",
+  "src": "https://www.aiqatar.qa/en",
+  "note": "Qatar AI solutions company building custom AI for businesses; site says the team is expanding and invites experts to get in touch"
+ },
+ {
+  "c": "Qatar",
+  "org": "Cartafella Analytics",
+  "type": "Recruiter",
+  "wa": "",
+  "email": "info@cartafella.com",
+  "warn": "Site also shows hr@cartafella.com on the contact page; listed openings are mostly old or non-dev",
+  "src": "https://cartafella.com/careers/",
+  "note": "Doha-based IT staffing, staff augmentation and software/app development firm (Qatar and UAE); careers page says mail your resume"
+ },
+ {
+  "c": "Qatar",
+  "org": "Synergy Technology Solutions",
+  "type": "Company",
+  "wa": "",
+  "email": "info@stsqa.com",
+  "warn": "Mostly ICT/infrastructure integrator, weaker fit for pure software roles",
+  "src": "https://www.stsqa.com/",
+  "note": "Doha ICT systems integrator providing enterprise IT solutions; has appeared on Qatar job boards hiring IT staff"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Walnut Software Solutions",
+  "type": "Company",
+  "wa": "96522289980",
+  "email": "info@walnutit.com",
+  "warn": "WhatsApp link on site points to a landline-style number",
+  "src": "https://www.walnutit.com/",
+  "note": "Kuwait City (Kharafi Tower) Odoo Gold Partner and software house; ERP implementation and custom development"
+ },
+ {
+  "c": "Kuwait",
+  "org": "MicroSolutions Kuwait",
+  "type": "Company",
+  "wa": "96556649000",
+  "email": "webinfo@mskuwait.com",
+  "warn": "",
+  "src": "https://mskuwait.com/contactus",
+  "note": "Odoo Silver Partner in Kuwait and UAE for 20+ years; ERP, custom software; site has a careers section"
+ },
+ {
+  "c": "Kuwait",
+  "org": "CentrixPlus",
+  "type": "Company",
+  "wa": "",
+  "email": "info@centrixplus.com",
+  "warn": "Phone on site is a landline (96522085405)",
+  "src": "https://centrixplus.com/contact-us",
+  "note": "Kuwait Odoo Silver Partner since 2013 plus AI voice agents and call-centre solutions; good GenAI/Python fit"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Bynd (Beyond Co)",
+  "type": "Company",
+  "wa": "96597324128",
+  "email": "HR@byndco.com",
+  "warn": "Site blocks some automated fetches; number is a phone, not explicitly WhatsApp",
+  "src": "https://byndco.com/",
+  "note": "Kuwait (Sharq, Derwaza 51 Tower) software company doing web apps, mobile apps, e-commerce and enterprise solutions; site invites job applications"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Kuwait Protocol",
+  "type": "Company",
+  "wa": "",
+  "email": "info@kuwaitprotocol.com",
+  "warn": "No phone or open roles found on site",
+  "src": "https://kuwaitprotocol.com/contact-us",
+  "note": "Kuwait IT solutions provider and Odoo Gold Partner delivering customised ERP projects"
+ },
+ {
+  "c": "Kuwait",
+  "org": "Dynamic Solutions Kuwait",
+  "type": "Company",
+  "wa": "96565668071",
+  "email": "admin@dsq8.com",
+  "warn": "Email is admin@, not careers/hr",
+  "src": "https://www.dsq8.com/contactus",
+  "note": "Official Odoo partner in Kuwait: ERP implementation, customisation, integration and practical AI automation"
+ },
+ {
+  "c": "UAE",
+  "org": "NymCard",
+  "type": "Company",
+  "wa": "",
+  "email": "careers@nymcard.com",
+  "warn": "",
+  "src": "https://www.nymcard.com/contact-us",
+  "note": "Dubai card-issuing and payments infrastructure fintech (Hub71 / Oman Tech Fund backed); has posted Full Stack Engineer roles (Python/Node)"
+ },
+ {
+  "c": "UAE",
+  "org": "TruKKer",
+  "type": "Company",
+  "wa": "",
+  "email": "career@trukker.com",
+  "warn": "",
+  "src": "https://trukker.com/careers",
+  "note": "Dubai digital freight and logistics-tech platform (UAE, KSA, Egypt); in-house tech team"
+ },
+ {
+  "c": "UAE",
+  "org": "Bayzat",
+  "type": "Company",
+  "wa": "",
+  "email": "recruitment@bayzat.com",
+  "warn": "",
+  "src": "https://www.bayzat.com/contact",
+  "note": "Dubai HR, payroll and insurance SaaS for UAE/KSA SMEs; product engineering team in Dubai"
+ },
+ {
+  "c": "UAE",
+  "org": "Alaan",
+  "type": "Company",
+  "wa": "",
+  "email": "careers@alaan.com",
+  "warn": "",
+  "src": "https://alaan.com/careers",
+  "note": "Dubai spend-management fintech (corporate cards, AI expense tools); careers page with tech roles"
+ },
+ {
+  "c": "UAE",
+  "org": "Grubtech",
+  "type": "Company",
+  "wa": "",
+  "email": "hello@grubtech.com",
+  "warn": "Generic inbox; careers page also has a CV upload form",
+  "src": "https://grubtech.com/careers",
+  "note": "Dubai restaurant-operations SaaS (Hub71 startup); has posted Full Stack Developer roles"
+ },
+ {
+  "c": "UAE",
+  "org": "Klaim",
+  "type": "Company",
+  "wa": "",
+  "email": "hello@klaim.ai",
+  "warn": "Generic inbox",
+  "src": "https://klaim.ai",
+  "note": "Abu Dhabi/Dubai healthcare-fintech using AI to fund insurance claims; product and data engineering"
+ },
+ {
+  "c": "UAE",
+  "org": "Huspy",
+  "type": "Company",
+  "wa": "",
+  "email": "contact@huspy.io",
+  "warn": "Generic inbox; site also lists hi@huspy.com",
+  "src": "https://huspy.com/careers",
+  "note": "Dubai proptech and mortgage platform; engineering team builds web and AI tools"
+ },
+ {
+  "c": "UAE",
+  "org": "Zbooni",
+  "type": "Company",
+  "wa": "",
+  "email": "hello@zbooni.com",
+  "warn": "Generic inbox",
+  "src": "https://www.zbooni.com/contact",
+  "note": "Dubai social and conversational commerce and payments platform (UAE, KSA, Egypt)"
+ },
+ {
+  "c": "UAE",
+  "org": "Emircom",
+  "type": "Company",
+  "wa": "",
+  "email": "enquiry@emircom.com",
+  "warn": "Sales enquiry inbox; no careers email published",
+  "src": "https://www.emircom.com/contact",
+  "note": "Dubai systems integrator and managed services (AI, IoT, cloud); engineers and consultants in Dubai and Riyadh"
+ },
+ {
+  "c": "Oman",
+  "org": "Rihal",
+  "type": "Company",
+  "wa": "",
+  "email": "info@rihal.om",
+  "warn": "Generic inbox",
+  "src": "https://rihal.om/careers",
+  "note": "Muscat software and data/AI company building government and enterprise platforms; careers page lists developer and engineer roles"
+ },
+ {
+  "c": "Oman",
+  "org": "Polyglot Technologies",
+  "type": "Company",
+  "wa": "",
+  "email": "info@polytec.om",
+  "warn": "Generic inbox",
+  "src": "https://polytec.om/contact",
+  "note": "Muscat tech arm of Polyglot Group: software, web development, data analytics; has posted full-stack and SharePoint roles"
+ },
+ {
+  "c": "Oman",
+  "org": "Wingital",
+  "type": "Company",
+  "wa": "96872167888",
+  "email": "contact@wingital.com",
+  "warn": "Oman branch of a regional firm",
+  "src": "https://wingital.com",
+  "note": "Digital agency and software house (web, apps, digital marketing) with an Oman branch"
+ },
+ {
+  "c": "Oman",
+  "org": "Baramej",
+  "type": "Company",
+  "wa": "96895392882",
+  "email": "info@baramej.io",
+  "warn": "Number is a published phone, WhatsApp not confirmed",
+  "src": "https://baramej.io/contact",
+  "note": "Muscat Odoo partner: ERP implementation, customization and development"
+ },
+ {
+  "c": "Oman",
+  "org": "Capital Cloud",
+  "type": "Company",
+  "wa": "96897998688",
+  "email": "info@cco.om",
+  "warn": "",
+  "src": "https://cco.om/contact",
+  "note": "Muscat (Al Khuwair) official Odoo partner: ERP implementation and custom development"
+ },
+ {
+  "c": "Oman",
+  "org": "Atheer IT",
+  "type": "Company",
+  "wa": "",
+  "email": "info@atheerit.com",
+  "warn": "Email hidden by Cloudflare obfuscation in page view",
+  "src": "https://atheerit.com/contact",
+  "note": "Muscat (Bowsher) Odoo partner and IT company: ERP, web/mobile apps, AWS and DevOps consulting"
+ },
+ {
+  "c": "Saudi",
+  "org": "iWesabe Technologies",
+  "type": "Company",
+  "wa": "966570905656",
+  "email": "ksa@iwesabe.com",
+  "warn": "General KSA inbox (no HR address); WhatsApp is the company line in the site footer",
+  "src": "https://iwesabe.com/jobs",
+  "note": "Odoo Gold Partner in Al Khobar (also Riyadh/Jeddah); jobs page lists 31 openings incl. 4x Odoo Developer (Python)"
+ },
+ {
+  "c": "Saudi",
+  "org": "JODAYN",
+  "type": "Company",
+  "wa": "",
+  "email": "info@jodayn.com",
+  "warn": "Email is in the site footer/HTML only; careers page has no listings",
+  "src": "https://jodayn.com/",
+  "note": "Riyadh enterprise-architecture and AI/engineering consultancy (since 2009) with own platforms; posted a Senior AI Product Engineer role"
+ },
+ {
+  "c": "Saudi",
+  "org": "Lendo",
+  "type": "Company",
+  "wa": "",
+  "email": "contact@lendo.sa",
+  "warn": "General contact inbox; careers page has no direct email",
+  "src": "https://lendo.sa/",
+  "note": "Riyadh SME-financing fintech platform (SAMA licensed); in-house engineering team"
+ },
+ {
+  "c": "Saudi",
+  "org": "BRKZ",
+  "type": "Company",
+  "wa": "",
+  "email": "hello@brkz.com",
+  "warn": "General inbox shown on the careers page",
+  "src": "https://brkz.com/careers",
+  "note": "Riyadh construction-materials e-commerce and procurement tech startup; builds its own web/app platform"
+ },
+ {
+  "c": "Saudi",
+  "org": "Salasa",
+  "type": "Company",
+  "wa": "",
+  "email": "info@salasa.co",
+  "warn": "General inbox; no HR address",
+  "src": "https://salasa.co/careers",
+  "note": "Saudi e-commerce fulfillment and logistics tech company (Jeddah/Riyadh); builds its own fulfillment platform and integrations"
+ },
+ {
+  "c": "Saudi",
+  "org": "Mrsool",
+  "type": "Company",
+  "wa": "",
+  "email": "info@mrsool.co",
+  "warn": "General inbox on homepage; no careers page on the site",
+  "src": "https://mrsool.co/",
+  "note": "Riyadh on-demand delivery super-app with a large in-house tech team (backend, web, mobile, data)"
+ },
+ {
+  "c": "Saudi",
+  "org": "Geidea",
+  "type": "Company",
+  "wa": "",
+  "email": "contacts@geidea.net",
+  "warn": "General contact inbox; careers page lists no roles or HR email",
+  "src": "https://geidea.net/en/contact-us",
+  "note": "Riyadh payments fintech (POS, payment gateway, merchant software); hires software engineers"
+ },
+ {
+  "c": "Saudi",
+  "org": "ERP-Bank",
+  "type": "Company",
+  "wa": "",
+  "email": "odoo@erp-bank.com",
+  "warn": "Sales/Odoo inbox, not HR; no careers page",
+  "src": "https://erp-bank.com/",
+  "note": "Odoo partner covering Riyadh, Jeddah, Dammam, Khobar; ERP implementation and Python/Odoo development"
+ },
+ {
+  "c": "Bahrain",
+  "org": "CXCoast",
+  "type": "Company",
+  "wa": "97335098852",
+  "email": "hello@cxcoast.com",
+  "warn": "General inbox; WhatsApp link published on the site",
+  "src": "https://cxcoast.com/careers",
+  "note": "Bahrain AI product company: AI voice agents, Arabic NLP, Odoo AI copilot, omnichannel CX; strong GenAI fit"
+ },
+ {
+  "c": "Bahrain",
+  "org": "Gyrate Digital",
+  "type": "Company",
+  "wa": "",
+  "email": "info@gyratedigital.com",
+  "warn": "Small firm with UK and Bahrain (Salmabad) offices; Bahrain phone 97334679176 is listed as a call number, not WhatsApp",
+  "src": "https://gyratedigital.com/contact",
+  "note": "AI development agency: custom AI, ML, agentic systems and LLM apps"
+ },
+ {
+  "c": "Bahrain",
+  "org": "InfoPie Global",
+  "type": "Company",
+  "wa": "",
+  "email": "contact@infopieglobal.com",
+  "warn": "General inbox; no careers page",
+  "src": "https://infopieglobal.com/",
+  "note": "Bahrain ERP/CRM software solution provider; custom software and web development"
+ },
+ {
+  "c": "Bahrain",
+  "org": "CTM360",
+  "type": "Company",
+  "wa": "",
+  "email": "info@ctm360.com",
+  "warn": "General inbox (also shown on the career page); cybersecurity product, so dev roles are platform engineering",
+  "src": "https://ctm360.com/career",
+  "note": "Bahrain-HQ cyber threat intelligence SaaS platform; in-house software engineering team"
+ },
+ {
+  "c": "Bahrain",
+  "org": "Atyaf eSolutions",
+  "type": "Company",
+  "wa": "",
+  "email": "info@atyafesolutions.com",
+  "warn": "General inbox; part of Atyaf Holdings",
+  "src": "https://atyafesolutions.com/contact",
+  "note": "Bahrain IT company since 1995: banking/fintech software, cloud lending apps, system integration"
+ }
+]
