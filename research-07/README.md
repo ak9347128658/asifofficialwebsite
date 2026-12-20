@@ -56,3 +56,12 @@ Today's totals: 40 emails from ak2311581 and 16 new WhatsApp chats, no restricti
 - **WhatsApp** about 15 of the rest with mobiles: indexes 1, 2, 3, 6, 7, 11, 12, 13, 19, 21, 22, 24, 26, 30, 39, 40.
 - **LinkedIn:** check accepted requests and send them the short intro message; send about 15 new requests.
 - **Apply directly:** QCS (Senior Full Stack Engineer, closes 31 Dec) and GSS Tech Group (Senior Full Stack Engineer on Workable).
+
+## Outreach log, 19 Dec
+- **Email:** the other 30 round-7 companies, all sent.
+- **WhatsApp:** 13 sent. Codea, Innova Integrated and Evoqins are not on WhatsApp (they were emailed).
+
+### Replies
+- **Phaedra Solutions (UAE), WhatsApp:** "can u share the website". Replied with portfolio, CV, LinkedIn and GitHub links.
+- **Zbooni (UAE), email:** follow their LinkedIn page for vacancies. Followed on LinkedIn and sent a WhatsApp to the company number in their signature (+971555928787).
+- **Geidea (Saudi, round 6), email:** apply on linkedin.com/company/geidea/jobs. Followed. Their full-stack roles (Senior and Staff Full Stack Developer) are in Bengaluru. An Easy Apply for the Senior role is saved as a draft with the current CV; it needs current/expected salary and notice period.

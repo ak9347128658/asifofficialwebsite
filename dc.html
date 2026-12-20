@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="IlYRAKtrHrQrPANCTVbfb16a3X8FEaG0Gp9uekhJ">
+<title>Vacancies · DDI Careers</title>
+
+<script>
+    try { if (localStorage.getItem('ddiTheme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    function toggleTheme() {
+        var dark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('ddiTheme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+    // Bold button for email texts: puts ** around the selected words (or takes them away).
+    window.boldText = (id) => {
+        const t = document.getElementById(id);
+        let a = t.selectionStart, b = t.selectionEnd;
+        while (a < b && /\s/.test(t.value[a])) a++;
+        while (b > a && /\s/.test(t.value[b - 1])) b--;
+        t.focus();
+        if (a === b) return;
+        const words = t.value.slice(a, b);
+        const inside = words.startsWith('**') && words.endsWith('**') && words.length > 4;
+        const around = t.value.slice(a - 2, a) === '**' && t.value.slice(b, b + 2) === '**';
+        if (around) { a -= 2; b += 2; }
+        // One pair of stars per line: bold can't run over a line break.
+        const next = inside ? words.slice(2, -2) : around ? words : words.replace(/[^\n]*\S[^\n]*/g, (l) => l.replace(/^(\s*)(.*?)(\s*)$/, '$1**$2**$3'));
+        t.setRangeText(next, a, b, 'select');
+        t.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+
+    // Small Alpine pieces shared by every page (Livewire ships Alpine).
+    document.addEventListener('alpine:init', () => {
+        Alpine.data('shell', () => ({
+            drawer: false,
+            toastText: '', toastOn: false, toastTimer: null,
+            toast(message) {
+                this.toastText = message; this.toastOn = true;
+                clearTimeout(this.toastTimer);
+                this.toastTimer = setTimeout(() => this.toastOn = false, 2600);
+            },
+
+            // In-page confirmation box, instead of the browser's own pop-up.
+            // Any button with data-confirm="Question?" asks first; its normal
+            // wire:click only runs after OK. Optional: data-confirm-ok="Delete"
+            // (button text) and data-confirm-danger (red button).
+            ask: { open: false, text: '', ok: 'OK', danger: false, el: null },
+            init() {
+                document.addEventListener('click', (e) => {
+                    const el = e.target.closest?.('[data-confirm]');
+                    if (!el || el.disabled) return;
+                    if (el._confirmed) { el._confirmed = false; return; }   // the click we replay after OK
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    this.ask = { open: true, text: el.dataset.confirm, ok: el.dataset.confirmOk || 'OK',
+                                 danger: el.hasAttribute('data-confirm-danger'), el };
+                    this.$nextTick(() => this.$refs.askCancel?.focus());
+                }, true);   // capture: runs before Livewire sees the click
+            },
+            askYes() {
+                const el = this.ask.el;
+                this.askNo();
+                if (el?.isConnected) { el._confirmed = true; el.click(); }
+            },
+            askNo() {
+                const el = this.ask.el;
+                this.ask = { ...this.ask, open: false, el: null };
+                el?.focus?.();
+            },
+        }));
+
+        // ----- Job editor: one text block (paragraph / bullet / sub-heading) -----
+        Alpine.data('edBlock', (id, html, focus) => ({
+            init() {
+                this.$el.innerHTML = html;
+                if (focus) this.$nextTick(() => this.focusEnd(this.$el));
+            },
+            focusEnd(el) {
+                el.focus();
+                const r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
+                const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+            },
+            html() {
+                if (this.$el.innerHTML === '<br>') this.$el.innerHTML = '';
+                return this.$el.innerHTML;
+            },
+            sync() { this.$wire.updateBlock(id, this.html()); },
+            enter(e) {                      // Enter = new block below; Shift+Enter = line break
+                if (e.shiftKey) return;
+                e.preventDefault();
+                this.sync();
+                this.$wire.addBlockAfter(id);
+            },
+            backspace(e) {                  // Backspace in an empty block removes it
+                if (this.$el.textContent !== '') return;
+                const prev = this.$el.closest('.block')?.previousElementSibling?.querySelector('.ed');
+                if (!prev) return;
+                e.preventDefault();
+                this.focusEnd(prev);
+                this.$wire.removeBlock(id);
+            },
+            paste(e) {                      // paste as plain text; several lines become several blocks
+                e.preventDefault();
+                const lines = (e.clipboardData || window.clipboardData).getData('text/plain')
+                    .split(/\r?\n/).map(s => s.trim().replace(/^[•\-*]\s*/, '')).filter(Boolean);
+                if (!lines.length) return;
+                document.execCommand('insertText', false, lines[0]);
+                this.sync();
+                if (lines.length > 1) this.$wire.addBlockAfter(id, lines.slice(1));
+            },
+        }));
+
+        // ----- Date boxes that always read dd/mm/yyyy (see components/date-input) -----
+        const ddBase = () => ({
+            text: '', bad: false,
+            // yyyy-mm-dd -> dd/mm/yyyy
+            fmt(v) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; },
+            // dd/mm/yyyy -> yyyy-mm-dd, or null if it isn't a real date (31/02 etc.)
+            parse(t) {
+                const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec((t || '').trim());
+                if (!m) return null;
+                const d = +m[1], mo = +m[2], y = +m[3], dt = new Date(Date.UTC(y, mo - 1, d));
+                if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+                return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            },
+            // Typing digits only: slashes appear by themselves (05011995 -> 05/01/1995).
+            typing() {
+                if (!this.text.includes('/') || /^\d{2}\/\d{0,2}$|^\d{2}\/\d{2}\/\d*$/.test(this.text)) {
+                    const d = this.text.replace(/\D/g, '').slice(0, 8);
+                    this.text = d.length > 4 ? `${d.slice(0, 2)}/${d.slice(2, 4)}/${d.slice(4)}` : d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+                }
+                const iso = this.parse(this.text);
+                if (iso) { this.bad = false; this.setDate(iso); }
+            },
+            // Leaving the box: a real date is kept; anything else is flagged and cleared.
+            leave() {
+                if (this.text.trim() === '') { this.bad = false; this.setDate(''); return; }
+                const iso = this.parse(this.text);
+                if (iso) { this.bad = false; this.text = this.fmt(iso); this.setDate(iso); } else { this.bad = true; this.setDate(''); }
+            },
+            picked(iso) { this.bad = false; this.text = this.fmt(iso); this.setDate(iso); },
+            openCal() { const n = this.$refs.native; try { n.showPicker(); } catch (e) { n.focus(); n.click(); } },
+        });
+
+        Alpine.data('ddDate', (value) => ({
+            ...ddBase(),
+            value,
+            init() {
+                this.text = this.fmt(this.value);
+                this.$watch('value', v => { if (this.parse(this.text) !== (v || null)) this.text = this.fmt(v); });
+            },
+            iso() { return /^\d{4}-\d{2}-\d{2}$/.test(this.value || '') ? this.value : ''; },
+            setDate(iso) { if (this.value !== iso) this.value = iso; },
+        }));
+
+        // Date + 24-hour time (interviews): value is yyyy-mm-ddTHH:MM.
+        Alpine.data('ddDateTime', (value) => ({
+            ...ddBase(),
+            value, date: '', hh: '10', mm: '00',
+            init() {
+                this.read(this.value);
+                this.$watch('value', v => { if (v !== this.compose()) this.read(v); });
+            },
+            read(v) {
+                const m = /^(\d{4}-\d{2}-\d{2})(?:T(\d{2}):(\d{2}))?/.exec(v || '');
+                this.date = m ? m[1] : '';
+                if (m && m[2]) { this.hh = m[2]; this.mm = String(Math.round(+m[3] / 5) * 5 % 60).padStart(2, '0'); }
+                this.text = this.fmt(this.date);
+            },
+            compose() { return this.date ? `${this.date}T${this.hh}:${this.mm}` : ''; },
+            iso() { return this.date; },
+            setDate(iso) { this.date = iso; this.commit(); },
+            commit() { const v = this.compose(); if (this.value !== v) this.value = v; },
+        }));
+
+        // ----- Job editor: the Desktop / Mobile preview -----
+        // Desktop lays the page out at the site's real width and shrinks it to
+        // fit the preview box; the choice is remembered between visits.
+        Alpine.data('pvFrame', () => ({
+            device: Alpine.$persist('desktop').as('ddiPreviewDevice'),
+            siteWidth: 1100,
+            scale: 1,
+            init() {
+                // Never shrink below 80% so the text stays readable: on a narrow
+                // column the page is laid out a little narrower instead (still
+                // the two-column desktop layout).
+                const fit = () => {
+                    const w = this.$refs.frame.clientWidth || 1100;
+                    this.siteWidth = Math.round(Math.min(1100, w / 0.8));
+                    this.scale = Math.min(1, w / this.siteWidth);
+                };
+                new ResizeObserver(fit).observe(this.$refs.frame);
+                fit();
+            },
+        }));
+
+        // ----- Response template editor: placeholder chips -----
+        // Drag a chip into the subject or text (the browser drops the text where
+        // you let go), or click it to insert at the cursor of the last field used.
+        Alpine.data('tplFields', () => ({
+            last: 'body',
+            drag(e, text) {
+                e.dataTransfer.setData('text/plain', text);
+                e.dataTransfer.effectAllowed = 'copy';
+            },
+            insert(text) {
+                const el = this.$refs[this.last] || this.$refs.body;
+                if (!el || el.disabled) return;
+                const start = el.selectionStart ?? el.value.length, end = el.selectionEnd ?? start;
+                el.setRangeText(text, start, end, 'end');
+                el.focus();
+                el.dispatchEvent(new Event('input', { bubbles: true }));   // tells Livewire the field changed
+            },
+        }));
+
+        // ----- Job editor: the B / I / U / S / colour bar -----
+        Alpine.data('fmtBar', () => ({
+            active: false,
+            state: {},
+            init() {
+                document.addEventListener('focusin', (e) => { this.active = !!e.target.closest?.('.ed'); this.read(); });
+                document.addEventListener('focusout', () => setTimeout(() => {
+                    this.active = !!document.activeElement?.closest?.('.ed');
+                }, 120));
+                document.addEventListener('selectionchange', () => this.read());
+            },
+            read() {
+                const s = {};
+                ['bold', 'italic', 'underline', 'strikeThrough'].forEach(c => { try { s[c] = document.queryCommandState(c); } catch (e) {} });
+                this.state = s;
+            },
+            exec(cmd, value) {
+                document.execCommand('styleWithCSS', false, false);
+                document.execCommand(cmd, false, value);   // fires "input" on the block, which syncs it
+                this.read();
+            },
+        }));
+    });
+    // Hover tooltip for chart marks: any element with data-tip.
+    document.addEventListener('mousemove', (e) => {
+        const tip = document.getElementById('tip'); if (!tip) return;
+        const t = e.target.closest && e.target.closest('[data-tip]');
+        if (!t) { tip.classList.remove('show'); return; }
+        tip.innerHTML = t.dataset.tip; tip.classList.add('show');
+        tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + 'px';
+        tip.style.top = (e.clientY - 36) + 'px';
+    });
+</script>
+
+<link rel="icon" type="image/png" sizes="32x32" href="https://careers.dasmaninstitute.org/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://careers.dasmaninstitute.org/images/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://careers.dasmaninstitute.org/images/apple-touch-icon.png">
+<link rel="preload" as="style" href="https://careers.dasmaninstitute.org/build/assets/app-U123doUX.css" /><link rel="modulepreload" as="script" href="https://careers.dasmaninstitute.org/build/assets/app-BvRk9kiK.js" /><link rel="stylesheet" href="https://careers.dasmaninstitute.org/build/assets/app-U123doUX.css" data-navigate-track="reload" /><script type="module" src="https://careers.dasmaninstitute.org/build/assets/app-BvRk9kiK.js" data-navigate-track="reload"></script><!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak="x-cloak"],[x-cloak=""] {display: none !important;}[wire\:cloak="wire:cloak"],[wire\:cloak=""] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+</head>
+
+<body x-data="shell" x-on:toast.window="toast($event.detail.message ?? '')">
+<div id="site" class="light-scope">
+    <header class="site-head"><div class="site-wrap">
+        <a href="https://careers.dasmaninstitute.org"><img class="logo" src="https://careers.dasmaninstitute.org/images/ddi-logo.png" alt="Dasman Diabetes Institute"></a>
+        <b>Careers</b>
+    </div></header>
+
+    <div wire:snapshot="{&quot;data&quot;:{&quot;q&quot;:&quot;&quot;,&quot;dept&quot;:&quot;&quot;},&quot;memo&quot;:{&quot;id&quot;:&quot;MLt0E0w8tbAbyMjbmMVb&quot;,&quot;name&quot;:&quot;site.vacancies&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;origin&quot;:&quot;https:\/\/careers.dasmaninstitute.org&quot;,&quot;route&quot;:{&quot;uri&quot;:&quot;\/&quot;,&quot;domain&quot;:null},&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;43a9e5731018888ae1100af773b085c974787259106badb4300b74144e2f0d58&quot;}" wire:effects="{&quot;url&quot;:{&quot;q&quot;:{&quot;as&quot;:null,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:&quot;&quot;},&quot;dept&quot;:{&quot;as&quot;:null,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:&quot;&quot;}}}" wire:id="MLt0E0w8tbAbyMjbmMVb" wire:name="site.vacancies">
+    
+    <section class="sp-hero">
+        <div class="sp-spiral" aria-hidden="true"></div>
+        <div class="site-wrap">
+            <div class="sp-eyebrow sp-rise">Careers at Dasman Diabetes Institute</div>
+            <h1 class="sp-rise sp-d2">Do work that changes <em>diabetes care</em> in Kuwait.</h1>
+            <p class="sp-rise sp-d3">Join a team working to prevent and treat diabetes through research, training and patient care.</p>
+        </div>
+    </section>
+
+    
+    <div class="site-wrap sp-finder">
+        <label class="sp-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"  ><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input wire:model.live.debounce.300ms="q" placeholder="Search by job title, reference or department" aria-label="Search jobs">
+            <span class="sp-n">7 open positions</span>
+        </label>
+    </div>
+
+    <div class="site-wrap sp-board">
+        <nav class="sp-rail" aria-label="Departments">
+            <h3>Departments</h3>
+            <button type="button" wire:click="$set('dept', '')" aria-pressed="true">All departments <span>7</span></button>
+            <!--[if BLOCK]><![endif]-->                <button type="button" wire:click="$set('dept', 'Clinical Services')" wire:key="dept-0" aria-pressed="false">Clinical Services <span>1</span></button>
+                            <button type="button" wire:click="$set('dept', 'DAFNE')" wire:key="dept-1" aria-pressed="false">DAFNE <span>1</span></button>
+                            <button type="button" wire:click="$set('dept', 'Diagnostic Imaging Center')" wire:key="dept-2" aria-pressed="false">Diagnostic Imaging Center <span>1</span></button>
+                            <button type="button" wire:click="$set('dept', 'Information Technology')" wire:key="dept-3" aria-pressed="false">Information Technology <span>2</span></button>
+                            <button type="button" wire:click="$set('dept', 'Nursing')" wire:key="dept-4" aria-pressed="false">Nursing <span>2</span></button>
+            <!--[if ENDBLOCK]><![endif]-->        </nav>
+
+        <div>
+            <!--[if BLOCK]><![endif]-->                <section class="sp-dept">
+                    <h2>Clinical Services <small>1 position</small></h2>
+                    <div class="sp-jobs">
+                        <!--[if BLOCK]><![endif]-->                                                        <a class="sp-job" href="https://careers.dasmaninstitute.org/jobs/318" wire:key="vac-318">
+                                <div class="sp-main">
+                                    <div class="t">Consultant Diabetologist</div>
+                                    <div class="m"><span>Full-time</span><!--[if BLOCK]><![endif]--><span>15+ years experience</span><!--[if ENDBLOCK]><![endif]--></div>
+                                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                                </div>
+                                <div class="sp-right">
+                                    <span class="sp-ref">CS01</span>
+                                    <div class="sp-close soon">
+                                        <!--[if BLOCK]><![endif]-->                                            <b>3 days left</b>Closes 22 Dec
+                                        <!--[if ENDBLOCK]><![endif]-->                                        <span class="sp-left"><i style="width:10%"></i></span>
+                                    </div>
+                                </div>
+                                <span class="sp-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"  ><path d="m9 18 6-6-6-6"/></svg>
+</span>
+                            </a>
+                        <!--[if ENDBLOCK]><![endif]-->                    </div>
+                </section>
+                            <section class="sp-dept">
+                    <h2>DAFNE <small>1 position</small></h2>
+                    <div class="sp-jobs">
+                        <!--[if BLOCK]><![endif]-->                                                        <a class="sp-job" href="https://careers.dasmaninstitute.org/jobs/241" wire:key="vac-241">
+                                <div class="sp-main">
+                                    <div class="t">DAFNE Dietitian-Kuwaiti candidates only</div>
+                                    <div class="m"><span>Full-time</span><!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></div>
+                                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                                </div>
+                                <div class="sp-right">
+                                    <span class="sp-ref">DAFNE-010</span>
+                                    <div class="sp-close">
+                                        <!--[if BLOCK]><![endif]-->                                            <b>31 Dec 2026</b>12 days left
+                                        <!--[if ENDBLOCK]><![endif]-->                                        <span class="sp-left"><i style="width:4%"></i></span>
+                                    </div>
+                                </div>
+                                <span class="sp-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"  ><path d="m9 18 6-6-6-6"/></svg>
+</span>
+                            </a>
+                        <!--[if ENDBLOCK]><![endif]-->                    </div>
+                </section>
+                            <section class="sp-dept">
+                    <h2>Diagnostic Imaging Center <small>1 position</small></h2>
+                    <div class="sp-jobs">
+                        <!--[if BLOCK]><![endif]-->                                                        <a class="sp-job" href="https://careers.dasmaninstitute.org/jobs/316" wire:key="vac-316">
+                                <div class="sp-main">
+                                    <div class="t">Consultant Radiologist</div>
+                                    <div class="m"><span>Full-time</span><!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></div>
+                                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                                </div>
+                                <div class="sp-right">
+                                    <span class="sp-ref">DIC-01-OLD388</span>
+                                    <div class="sp-close">
+                                        <!--[if BLOCK]><![endif]-->                                            <b>10 Jan 2027</b>22 days left
+                                        <!--[if ENDBLOCK]><![endif]-->                                        <span class="sp-left"><i style="width:71%"></i></span>
+                                    </div>
+                                </div>
+                                <span class="sp-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"  ><path d="m9 18 6-6-6-6"/></svg>
+</span>
+                            </a>
+                        <!--[if ENDBLOCK]><![endif]-->                    </div>
+                </section>
+                            <section class="sp-dept">
+                    <h2>Information Technology <small>2 positions</small></h2>
+                    <div class="sp-jobs">
+                        <!--[if BLOCK]><![endif]-->                                                        <a class="sp-job" href="https://careers.dasmaninstitute.org/jobs/319" wire:key="vac-319">
+                                <div class="sp-main">
+                                    <div class="t">System Administrator II</div>
+                                    <div class="m"><span>Full-time</span><!--[if BLOCK]><![endif]--><span>4–5 years experience</span><!--[if ENDBLOCK]><![endif]--></div>
+                                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                                </div>
+                                <div class="sp-right">
+                                    <span class="sp-ref">IT-001-OLD391</span>
+                                    <div class="sp-close soon">
+                                        <!--[if BLOCK]><![endif]-->                                            <b>6 days left</b>Closes 25 Dec
+                                        <!--[if ENDBLOCK]><![endif]-->                                        <span class="sp-left"><i style="width:20%"></i></span>
+                                    </div>
+                                </div>
+                                <span class="sp-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"  ><path d="m9 18 6-6-6-6"/></svg>
+</span>
+                            </a>
+                                                                                <a class="sp-job" href="https://careers.dasmaninstitute.org/jobs/320" wire:key="vac-320">
+                                <div class="sp-main">
+                                    <div class="t">Software Specialist I (Front-End)</div>
+                                    <div class="m"><span>Full-time</span><!--[if BLOCK]><![endif]--><span>0–2 years experience</span><!--[if ENDBLOCK]><![endif]--></div>
+                                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                                </div>
+                                <div class="sp-right">
+                                    <span class="sp-ref">IT-002-OLD392</span>
+                                    <div class="sp-close soon">
+                                        <!--[if BLOCK]><![endif]-->                                            <b>6 days left</b>Closes 25 Dec
+                                        <!--[if ENDBLOCK]><![endif]-->                                        <span class="sp-left"><i style="width:20%"></i></span>
+                                    </div>
+                                </div>
+                                <span class="sp-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"  ><path d="m9 18 6-6-6-6"/></svg>
+</span>
+                            </a>
+                        <!--[if ENDBLOCK]><![endif]-->                    </div>
+                </section>
+                            <section class="sp-dept">
+                    <h2>Nursing <small>2 positions</small></h2>
+                    <div class="sp-jobs">
+                        <!--[if BLOCK]><![endif]-->                                                        <a class="sp-job" href="https://careers.dasmaninstitute.org/jobs/200" wire:key="vac-200">
+                                <div class="sp-main">
+                                    <div class="t">Registered Nurse</div>
+                                    <div class="m"><span>Full-time</span><!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></div>
+                                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                                </div>
+                                <div class="sp-right">
+                                    <span class="sp-ref">NURS-008</span>
+                                    <div class="sp-close">
+                                        <!--[if BLOCK]><![endif]-->                                            <b>31 Dec 2026</b>12 days left
+                                        <!--[if ENDBLOCK]><![endif]-->                                        <span class="sp-left"><i style="width:4%"></i></span>
+                                    </div>
+                                </div>
+                                <span class="sp-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"  ><path d="m9 18 6-6-6-6"/></svg>
+</span>
+                            </a>
+                                                                                <a class="sp-job" href="https://careers.dasmaninstitute.org/jobs/321" wire:key="vac-321">
+                                <div class="sp-main">
+                                    <div class="t">Registered Nurse II – Infection Control</div>
+                                    <div class="m"><span>Full-time</span><!--[if BLOCK]><![endif]--><span>8+ years experience</span><!--[if ENDBLOCK]><![endif]--></div>
+                                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                                </div>
+                                <div class="sp-right">
+                                    <span class="sp-ref">NUR-003</span>
+                                    <div class="sp-close">
+                                        <!--[if BLOCK]><![endif]-->                                            <b>13 Jan 2027</b>25 days left
+                                        <!--[if ENDBLOCK]><![endif]-->                                        <span class="sp-left"><i style="width:81%"></i></span>
+                                    </div>
+                                </div>
+                                <span class="sp-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"  ><path d="m9 18 6-6-6-6"/></svg>
+</span>
+                            </a>
+                        <!--[if ENDBLOCK]><![endif]-->                    </div>
+                </section>
+            <!--[if ENDBLOCK]><![endif]-->        </div>
+    </div>
+</div>
+
+    <footer class="site-foot"><div class="site-wrap">© 2010–2026 Dasman Diabetes Institute</div></footer>
+</div>
+
+<div class="toast" :class="{ show: toastOn }" role="status" x-text="toastText"></div>
+<script src="https://careers.dasmaninstitute.org/livewire-7751f50b/livewire.min.js?id=5b639a71"   data-csrf="IlYRAKtrHrQrPANCTVbfb16a3X8FEaG0Gp9uekhJ" data-module-url="https://careers.dasmaninstitute.org/livewire-7751f50b" data-update-uri="https://careers.dasmaninstitute.org/livewire-7751f50b/update" data-navigate-once="true"></script>
+</body>
+</html>
