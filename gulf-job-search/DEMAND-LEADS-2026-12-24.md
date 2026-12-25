@@ -1,0 +1,85 @@
+# Demand leads, ranked (24 Dec 2026)
+
+This is built from the three research tracks in [DEMAND-RESEARCH-PLAN-2026-12-24.md](DEMAND-RESEARCH-PLAN-2026-12-24.md). Each lead's score is fit (0-3) + freshness (0-2) + demand signal (0-2) + access (0-2) + Qatar (+1).
+
+## What the research found
+
+- **LinkedIn job pages are where the fresh fits are.** 26 of the 28 verified fresh postings were there. Workable had 2. Greenhouse, Ashby, Lever, Wellfound, Hub71 and the remote boards had 0. Bayt, GulfTalent, Naukrigulf and Indeed block bots, so check them in-app.
+- **Abu Dhabi and Dubai have the most demand.** OpenAI is starting to hire for MENA. Ziina ($52M) and qlub have new funding. Government agentic-AI programmes (FedAI) are adding to it.
+- **Riyadh has the most money but few posts.** HUMAIN (Aramco $2.6B), Mnzil and iMENA have raised the most.
+- **Doha has few roles, but they fit well.** ALPHA10X is moving its HQ to Doha, malomatia has AI-native full-stack roles, and HyROI and Arabic.AI are hiring.
+- **Kuwait** has 3 fresh AI full-stack roles. **Bahrain and Oman** have nothing current.
+- **The most common blocker is "7+ yrs"** (ALPHA10X, Arabic.AI, Property Finder). Treat these as stretch applications backed by the KOTA, MCP and n-xtract work.
+
+## Ranked leads
+
+| Score | Country | Company | Role | Posted | How to apply | Notes |
+|---|---|---|---|---|---|---|
+| 9 | KSA | HUMAIN (PIF) | Forward Deployed Engineer | 20 Dec | LinkedIn 4503611495 | 2–12 yrs, Python, LLM agents. The largest AI money in the Gulf |
+| 8 | Qatar | malomatia | Senior Full Stack Developer, AI-Native Engineering | 15 Dec | LinkedIn 4500736064 | React/Node/FastAPI, LLM tools, RAG, Claude Code. English only |
+| 8 | Qatar | ALPHA10X | Senior FDE Engineer / Senior AI Engineer | open | Email hr@alpha10x.com (subject "Application: <role>") | HQ moving to Doha. Asks 7+ yrs (stretch). TS/NestJS, FastAPI, LangGraph, Claude agents |
+| 8 | UAE | Open Innovation AI | Forward Deployed Engineer | 18 Dec | LinkedIn 4502500854 | 4+ yrs, LLM/RAG/agents, Python/TS |
+| 7 | Qatar | malomatia | Senior Engineer – Full Stack, AI-Native | 15 Dec | LinkedIn 4502690870 | DevSecOps/K8s heavy |
+| 7 | Qatar | HyROI Solutions | AI Engineer (Senior AI & Cloud Integration) | 24 Dec | LinkedIn 4504996589 | Contract role on Azure, using MCP and the Anthropic/OpenAI APIs. 5–8 yrs |
+| 7 | Qatar | Arabic.AI | Senior Full-Stack SWE (Forward Deployed), contract | 27 Oct | https://apply.workable.com/j/478E67F27E | Near-perfect stack match. 7+ yrs |
+| 7 | UAE | QSIT | AI Senior LLM/RAG Engineer | 24 Dec | LinkedIn 4503880943 | 3–5 yrs. Excellent fit |
+| 7 | UAE | techcarrot | AI Engineer | 23 Dec | LinkedIn 4504665608 | LangGraph, RAG, React plus FastAPI |
+| 7 | UAE | OpenAI | Forward Deployed Engineer – UAE | open | https://jobs.ashbyhq.com/openai/e9d435e1-1b9e-4715-84ce-75f372e5559c | 5+ yrs. Relocation offered. Very competitive |
+| 7 | KSA | Foodics | Senior AI Engineer | 16 Dec | https://apply.workable.com/foodics/j/10BC1283CE/ | MCP servers, agent infrastructure, evals. Riyadh |
+| 7 | KSA | Arabic.AI | Forward Deployed Engineer – AI | 19 Nov | https://apply.workable.com/j/7B3BB09185 | Riyadh |
+| 7 | Kuwait | ITS (International Turnkey Systems) | AI Full Stack Engineer | 23 Dec | LinkedIn 4503850103 | Python plus TS, RAG, tool calling. Arabic preferred only |
+| 7 | Kuwait | Confidential Hires | Full Stack Engineer with AI | 23 Dec | LinkedIn 4505964459 | Django/FastAPI. Must show an AI project you built (n-xtract.ai) |
+| 6 | Qatar | Talent Leaders (agency) | Senior Engineer – AI | 11 Dec | info@talentleaders.me | 5–7 yrs, RAG, AWS Bedrock |
+| 6 | UAE | Gateworth (agency, fintech client) | Full Stack Engineer – Fintech & AI (ref #70449) | ~18 Dec | apply@gateworth.com / LinkedIn 4502503024 | 3+ yrs, React/Next, Node/FastAPI, AWS |
+| 6 | UAE | Ziina | Full-Stack Engineer (Internal Tools) | open | https://jobs.ashbyhq.com/ziina/fba4d650-5f20-4792-9ae7-472ef447b768 | 4+ yrs. $52M Series B |
+| 6 | UAE | Fuse Energy | Applied AI Engineer | 17 Dec | LinkedIn 4487506702 | 3+ yrs. Hires globally |
+| 6 | UAE | ClearGrid | Full Stack Engineer | 16 Dec | LinkedIn 4502304123 | 3–5 yrs, React/Node/Python |
+| 6 | UAE | Brain Co. | AI Product Engineer | open | https://jobs.ashbyhq.com/brainco/d8b1b928-d00e-4516-ba85-398cf9aba690 | 2+ yrs. Also has a Doha office |
+| 6 | UAE | qlub | Senior SWE, AI-Native Development | 9 Dec | https://jobs.ashbyhq.com/qlub/e5211b9e-aa31-4a29-b914-4d47e859d9f8 | Golang required (gap) |
+| 6 | KSA | Hamsa | FDE – AI & Voice Agents | 23 Dec | LinkedIn 4505929144 | 5+ yrs |
+| 6 | Kuwait | Procapita Group | Senior Full Stack Developer | 20 Dec | LinkedIn 4504509342 | React/Next plus Node/Django |
+| 5 | UAE | Hays (agency) | AI Research Engineer (Investments) | 9 Dec | LinkedIn 4497919644 / +971 4 559 5800 | LLM agents, MCP, Claude Code. Asks for an MSc/PhD |
+| 5 | UAE | Penta Consulting (agency) | AI / Full-Stack Engineer, LangGraph | Dec | info@pentaconsulting.com | Any level |
+| 5 | UAE | Michael Page Dubai | Backend Engineer – Python (ref JN-112026-7141091) | Nov | clientmiddleeast@michaelpage.ae (consultant Ruwise Sheriff) | 3–10 yrs |
+| 5 | UAE | Saal.ai | Full Stack Engineer | 17 Dec | LinkedIn 4501682296 | Node/TS/React |
+| 5 | UAE | Property Finder | Senior Forward Deployed AI Engineer | 18 Dec | LinkedIn 4486164397 | 7+ yrs (stretch) |
+| 5 | KSA | Confidential Government | AI Engineer | 15 Dec | LinkedIn 4502650689 | 4+ yrs, LangChain |
+
+**Watchlist: strong signal, no open role yet.** Follow these on LinkedIn:
+- Codebase Technologies, which is expanding its engineering and AI teams.
+- AIREV (agentic OS).
+- Mnzil ($61M), Sarwa ($40M) and SILQ ($43M).
+- Sully, which opened a Dubai office.
+- Shaffra (launch@shaffra.com).
+
+**Dropped:**
+- Lucidya: must already be in KSA.
+- HungerStation: Saudi nationals only.
+- Golang-heavy fintech roles (Aspire).
+- Roles asking for 8–10+ years.
+
+## Action order
+
+1. Apply on LinkedIn in the phone app, from the top of the table down.
+2. Email the email-only leads from Gmail: ALPHA10X, Talent Leaders, Gateworth, Penta and Michael Page Dubai.
+3. Apply on Workable or Ashby in phone Chrome: Arabic.AI ×2, Foodics, OpenAI, Ziina and Brain Co.
+4. Send LinkedIn invites to the hiring managers and recruiters at HUMAIN, malomatia, Open Innovation AI and QSIT.
+
+## Progress
+
+| Lead | Status |
+|---|---|
+| HUMAIN – FDE (KSA) | ✅ Sent, LinkedIn Easy Apply 20:46. Answers: Bachelor's Yes (B.Sc. Maths), GenAI prod Yes, enterprise consulting No, AI 3 yrs, Python 3 yrs, agents/RAG Yes |
+| malomatia – Sr Full Stack AI-Native (Doha) | ✅ Sent 20:48. React 4 yrs (fixed stale "2"), start immediately Yes (fixed stale "No") |
+| malomatia – Sr Engineer Full Stack (Doha) | ⏸ Oracle careers site needs date of birth plus 17 more fields. Ask Asif |
+| HyROI – AI Engineer (Doha) | ✅ Sent 20:52. OAuth 3, Azure 1, Python 3, stack 3 yrs, onsite/commute Yes |
+| Open Innovation AI – FDE (Abu Dhabi) | ✅ Sent 20:53. Node 3, TS 3, business consulting 0 |
+| QSIT – Sr LLM/RAG (Dubai) | ✅ Sent 20:56. Current 65000 INR, expected 16000 AED, notice 0, UAE auth No, sponsorship Yes |
+| techcarrot – AI Engineer (Dubai) | ⏳ Company website only |
+| ITS – AI Full Stack (Kuwait) | ✅ Sent 20:58. RAG 2, Python 3, KWD 1250 |
+| Confidential Hires – Full Stack with AI (Kuwait) | ⏸ Asks Arabic proficiency. Ask Asif. Draft saved in LinkedIn |
+| Fuse Energy – Applied AI (Dubai) | ✅ Sent 21:00 (no questions) |
+| ClearGrid – Full Stack (Dubai) | ⏳ Company website only |
+| Hamsa – FDE (KSA) | ✅ Sent 21:02. FDE yrs 0, prod code Yes, LLM prod Yes, enterprise deployments No |
+| Procapita – Sr Full Stack (Kuwait) | ✅ Sent 21:03. Full-stack Yes, published iOS+Android apps No (not confirmed) |
+| Saal.ai – Full Stack (Abu Dhabi) | ⏸ Form filled (3 yrs, microservices Yes, notice 0, AED 16000) but NOT submitted. Paused by Asif |
