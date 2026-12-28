@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asif Khan — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Lato", Arial, sans-serif; color: #1f2937; font-size: 9.4pt; line-height: 1.3; margin: 0; }
+  h1 { text-align: center; font-size: 25pt; letter-spacing: .32em; font-weight: 900; color: #0f1f3d; margin: 0 0 2px; }
+  .role { text-align: center; color: #2550d8; font-weight: 700; font-size: 11.3pt; margin: 0; }
+  .contact { text-align: center; font-size: 9.1pt; color: #374151; margin: 3px 0 0; }
+  .contact a { color: #374151; text-decoration: none; }
+  .rule { height: 2.5px; background: #2550d8; margin: 7px 0 9px; }
+  h2 { font-size: 10.4pt; letter-spacing: .3em; font-weight: 900; color: #0f1f3d; margin: 9px 0 3px; padding-bottom: 2px; border-bottom: 2px solid #2550d8; break-after: avoid; }
+  p { margin: 4px 0; }
+  table.skills { width: 100%; border-collapse: collapse; margin-top: 5px; }
+  table.skills td { padding: 1.6px 6px; vertical-align: top; font-size: 9pt; }
+  table.skills td:first-child { width: 23%; background: #eef2fb; font-weight: 700; color: #0f1f3d; }
+  .job { margin-top: 5px; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .job-head b { font-size: 10.6pt; color: #0f1f3d; }
+  .job-head .co { color: #2550d8; font-weight: 700; }
+  .job-head .d { font-style: italic; color: #6b7280; font-size: 9.2pt; white-space: nowrap; }
+  .sub { font-size: 9.2pt; font-weight: 700; color: #2550d8; margin: 4px 0 0; }
+  ul { margin: 2px 0 0; padding-left: 18px; }
+  li { margin: 1.4px 0; }
+  .tech { font-size: 8.8pt; color: #4b5563; margin-top: 2px; }
+  .tech b { color: #374151; }
+  .proj-head { font-weight: 700; color: #0f1f3d; font-size: 10.2pt; display: flex; justify-content: space-between; align-items: baseline; }
+  .proj-head i { font-weight: 400; color: #2550d8; }
+  .proj-head .d { font-weight: 400; font-style: italic; color: #6b7280; font-size: 9pt; white-space: nowrap; }
+  .hl { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .hl li { padding-left: 12px; position: relative; font-size: 9.4pt; }
+  .hl li::before { content: "▸"; position: absolute; left: 0; color: #2550d8; }
+  .certs { columns: 2; column-gap: 18px; font-size: 9.2pt; }
+</style>
+</head>
+<body>
+  <h1>ASIF KHAN</h1>
+  <p class="role">Full-Stack &amp; Generative AI Engineer &nbsp;|&nbsp; LLM Apps · AI Agents · RAG · Cloud</p>
+  <p class="contact">+91-9347128658 · ak2311581@gmail.com · <a href="https://asifkhanofficial.in">asifkhanofficial.in</a> · <a href="https://www.linkedin.com/in/asif-khan-31b7a8187/">linkedin.com/in/asif-khan-31b7a8187</a> · <a href="https://github.com/ak9347128658">github.com/ak9347128658</a> · Hyderabad, India</p>
+  <div class="rule"></div>
+
+  <h2>PROFESSIONAL SUMMARY</h2>
+  <p>Full-Stack and Generative AI engineer with <b>4+ years</b> shipping production SaaS across frontend, backend and cloud, with the last 2+ years focused on <b>LLM-powered products</b>:
+  agentic workflows, RAG, document intelligence (OCR + structured extraction), AI scoring and self-hosted open-weight models.
+  Currently at <b>Kavion.ai</b> building <b>KOTA</b>, an autonomous AI agent that discovers, sets up and tests any software project end to end and files the defects it finds.
+  Strong across the stack: React / Next.js / React Native; Node.js, NestJS, Django, FastAPI and Spring Boot; PostgreSQL, MongoDB, Elasticsearch and Redis; AWS, Azure, Terraform and Docker.
+  Author of three open-source PyPI libraries and two live products.</p>
+
+  <h2>KEY HIGHLIGHTS</h2>
+  <ul class="hl">
+    <li>Built a <b>multi-step AI test agent</b> (KOTA) with tool calling, MCP and human-in-the-loop</li>
+    <li>Shipped <b>RAG</b> over product docs and resumes with cited, grounded answers</li>
+    <li><b>Self-hosted Qwen</b> LLM for private, low-cost document extraction</li>
+    <li><b>Mistral OCR</b> + LLM pipeline turning resumes and PDFs into structured JSON</li>
+    <li>AI candidate <b>fit scoring</b> with SAP SuccessFactors sync via SAP CPI</li>
+    <li>3 open-source <b>PyPI</b> libraries · 2 live products (Google Play)</li>
+  </ul>
+
+  <h2>CORE SKILLS</h2>
+  <table class="skills">
+    <tr><td>Generative AI &amp; LLMs</td><td>OpenAI / GPT · Claude · Mistral · Qwen (self-hosted) · OpenAI Agents SDK · Function / Tool Calling · Structured Outputs (JSON Schema, Pydantic) · Prompt Engineering · LLM Engineering</td></tr>
+    <tr><td>Agents &amp; RAG</td><td>Agentic AI · Multi-step Agents · MCP (Model Context Protocol) · RAG · Embeddings · Vector &amp; Hybrid Search (Elasticsearch) · Chunking · Re-ranking · Citations · Human-in-the-loop</td></tr>
+    <tr><td>LLMOps</td><td>Evals &amp; golden datasets · Guardrails · Token / cost control · Caching · Retries &amp; fallbacks · Streaming (SSE / WebSockets) · Async jobs (SQS, Lambda) · OCR &amp; schema-based extraction</td></tr>
+    <tr><td>Languages</td><td>Python · TypeScript · JavaScript · Java · SQL / PL-SQL</td></tr>
+    <tr><td>Frontend</td><td>React · Next.js · React Native · Single-SPA · Tailwind CSS · TanStack Query · Electron.js · HTMX</td></tr>
+    <tr><td>Backend</td><td>Node.js · NestJS · Express.js · FastAPI · Django REST · Flask · Spring Boot · REST · Microservices · Swagger</td></tr>
+    <tr><td>Data</td><td>PostgreSQL · MongoDB · Elasticsearch · Redis · TypeORM · Sequelize · Hibernate</td></tr>
+    <tr><td>Cloud &amp; DevOps</td><td>AWS (Lambda / SAM, Step Functions, S3, SQS) · Azure · Terraform · Docker · Linux · GitHub Actions · Jenkins</td></tr>
+  </table>
+
+  <h2>WORK EXPERIENCE</h2>
+  <div class="job">
+    <div class="job-head"><span><b>Full-Stack &amp; AI Engineer</b> &nbsp;|&nbsp; <span class="co">Kavion.ai</span></span><span class="d">Oct 2026 – Present</span></div>
+    <ul>
+      <li>Building <b>KOTA (Kavion One Test Automation)</b>, a Python AI agent that discovers a workspace's services, brings up a local test environment (DBs, queues, emulators, secrets) and runs UI, API, DB, messaging, accessibility, performance, security and design-fidelity scenarios.</li>
+    </ul>
+    <p class="sub">AI work</p>
+    <ul>
+      <li><b>Agentic test loop:</b> LLM plans scenarios, calls tools (browser, HTTP, DB, queue) and decides next steps from results; self-heals flaky selectors and asks a human for help (logins, OTPs) instead of failing.</li>
+      <li><b>RAG over project knowledge:</b> ingests docs, specs, tickets and design files from connected sources; generates test scenarios that <b>cite the source docs</b>, and regenerates only affected scenarios when docs change.</li>
+      <li><b>AI setup wizard &amp; test-data prep:</b> LLM reads the codebase to infer the users, data and files tests need, then seeds them; produces DB-design and API-map diagrams.</li>
+      <li><b>AI defect triage:</b> groups duplicate failures, writes repro steps and files defects to Jira, GitHub, Azure DevOps or Linear; exports scenarios to Playwright, pytest, Postman and k6.</li>
+      <li><b>MCP server</b> so AI coding agents (Claude Code, Codex) can drive KOTA; contributed to KOTA Studio (React 19 + Vite + Tailwind) with live run streaming.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><span><b>Sr. Full-Stack Developer</b> &nbsp;|&nbsp; <span class="co">ideyalabs · Tenna</span></span><span class="d">Jun 2026 – Oct 2026</span></div>
+    <ul>
+      <li>Lead contributor on the Accounting Service for Tenna, a construction-equipment and fleet platform: REST APIs, business logic, database operations and job-accounting integrations.</li>
+      <li>Shipped Single-SPA micro-frontends; connected equipment and operational data with accounting and ERP systems.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><span><b>Full-Stack &amp; GenAI Developer</b> &nbsp;|&nbsp; <span class="co">NLabs.ai</span></span><span class="d">Aug 2023 – May 2026</span></div>
+    <ul>
+      <li>Led development of AI-powered SaaS platforms end to end: Node.js / NestJS / Django / FastAPI backends, Next.js and React Native clients; REST APIs, real-time chat, JWT / RBAC; MongoDB, Elasticsearch, PostgreSQL, Redis; deployments on AWS and Azure.</li>
+    </ul>
+    <p class="sub">AI work</p>
+    <ul>
+      <li><b>Document intelligence pipeline</b> (n-caps): extracted JSON from any document type using a <b>self-hosted Qwen model</b> with schema-driven prompts, validation and retry on invalid output; results pushed into SAP and other systems.</li>
+      <li><b>OCR + LLM resume parsing</b> (RightFit): Mistral OCR for scanned/PDF resumes, LLM normalisation into a typed candidate profile, bulk uploads processed asynchronously on Lambda + SQS.</li>
+      <li><b>AI fit scoring &amp; semantic search:</b> embeddings + Elasticsearch hybrid (keyword + vector) search to match candidates to jobs, with an LLM producing an explainable score and reasons.</li>
+      <li><b>LLM features in products:</b> GPT-based ticket summarisation, categorisation and reply suggestions (ITSM); AI candidate scoring and resume builder (Upadhi.ai); real-time streaming of AI status over SSE / WebSockets.</li>
+      <li><b>Production hardening:</b> structured outputs with Pydantic / JSON Schema, prompt versioning, token and cost tracking, caching of repeated calls, timeouts and model fallbacks.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><span><b>Frontend Developer</b> &nbsp;|&nbsp; <span class="co">Blueihub IT Services Pvt. Ltd.</span></span><span class="d">Mar 2022 – Jul 2023</span></div>
+    <ul><li>Built React.js applications for e-commerce, inventory and customer feedback (including ClearBiz), with optimised UI/UX, real-time updates and secure API integrations.</li></ul>
+  </div>
+
+  <h2>AI PROJECTS</h2>
+  <div class="job">
+    <div class="proj-head"><span>RightFit <i>· AI end-to-end recruitment &amp; candidate intelligence platform</i></span><span class="d">Dec 2025 – Present</span></div>
+    <ul><li>Automates hiring from job creation to onboarding: bulk resume upload, Mistral-based OCR to extract and structure candidate data, AI fit scoring, interview-to-onboarding tracking and SAP SuccessFactors sync via SAP CPI.</li></ul>
+    <div class="tech"><b>Tech:</b> Node.js · TypeScript · Next.js · AWS · MongoDB · Elasticsearch · Mistral OCR · GenAI</div>
+  </div>
+  <div class="job">
+    <div class="proj-head"><span>n-caps <i>· AI document-to-JSON automation (niveda.ai)</i></span><span class="d">Jan 2025 – Present</span></div>
+    <ul><li>Extracts structured JSON from any document type and integrates it into systems like SAP, using a Qwen model deployed on own host for private, intelligent extraction; Swagger-documented APIs.</li></ul>
+    <div class="tech"><b>Tech:</b> Next.js · Django REST Framework · AWS Lambda · Qwen (self-hosted) · PostgreSQL</div>
+  </div>
+  <div class="job">
+    <div class="proj-head"><span>n-xtract.ai · ITSM · Upadhi.ai <i>· AI SaaS products</i></span><span class="d">2023 – 2025</span></div>
+    <ul>
+      <li><b>n-xtract.ai:</b> schema-based AI document extraction; Django APIs, PostgreSQL, SSE status streaming, Next.js operator UI, OpenAI Agents SDK.</li>
+      <li><b>ITSM:</b> ticketing SaaS (Admin / Customer / Agent roles) with GPT-based assistance; Django, Next.js, PostgreSQL, TanStack Query, Swagger.</li>
+      <li><b>Upadhi.ai:</b> job search &amp; resume builder with AI candidate scoring, ChatGPT, Elasticsearch, real-time chat, AWS Lambda, React Native.</li>
+    </ul>
+  </div>
+
+  <h2>OTHER PROJECTS</h2>
+  <ul>
+    <li><b>BeFocus</b> (own product, live on Google Play): Android &amp; Windows distraction blocker with <b>on-device AI image filtering</b>, schedules, limits and accountability-partner mode.</li>
+    <li><b>MyTownKart</b> (own product): hyperlocal marketplace — Customer, Seller, Delivery and Ads apps, live tracking, Hinglish-aware search.</li>
+    <li><b>Dhyeya.ai</b> (online learning): Next.js, NestJS, HLS video delivery, Swagger. &nbsp;<b>Stellar App</b> (contract): React Native school management, Express, JWT / RBAC, Sequelize.</li>
+    <li><b>Election Management App</b> (client): voter records, mark-as-voted, live statistics, CSV import / export.</li>
+  </ul>
+
+  <h2>OPEN SOURCE (PyPI)</h2>
+  <ul>
+    <li><b>py-serverless-kit</b> (v3.2.4): write a function once, deploy to AWS Lambda, Azure, GCP, Cloudflare Workers and 6 more clouds or on-prem from one <i>pskit.yml</i> via Terraform; workflows compile to Step Functions. 12-episode YouTube course.</li>
+    <li><b>py-storebridge</b> (v1.1.0): one API over 11 storage providers (S3, R2, GCS, Azure Blob, MinIO, Supabase …) with cross-provider transfer, presigned URLs, multipart uploads.</li>
+    <li><b>py-erp-bridge</b> (v0.1.0): typed async SDK for 10 ERPs (SAP S/4HANA, Oracle Fusion, NetSuite, Dynamics 365, Odoo, Tally …) over REST, OData, SOAP and SAP RFC.</li>
+  </ul>
+
+  <h2>CERTIFICATIONS</h2>
+  <p style="font-size:9.1pt">The Complete AI Engineering Course (2025) · Complete Guide to Elasticsearch · NodeJS – The Complete Guide · React – The Complete Guide 2024 · React Native – The Practical Guide · Master Spring Boot 6 · HTMX – The Practical Guide (Udemy) · Jenkins CI/CD (Great Learning)</p>
+
+  <h2>EDUCATION</h2>
+  <div class="job-head"><span><b>B.Sc. in Mathematics</b> · Kakatiya University, Adilabad, Telangana</span><span class="d">2019 – 2022</span></div>
+</body>
+</html>

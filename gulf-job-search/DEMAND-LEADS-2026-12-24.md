@@ -113,3 +113,44 @@ Fresh-role research (23–28 Dec) and job-poster contacts: see scratchpad fresh-
 - Message sent: Esraa Hanafy (ITS, already 1st-degree), a follow-up on the 24 Dec AI Full Stack application.
 - Skipped: Pratik Vaid, who now works at Freedom Consulting, not malomatia.
 - When the invites are accepted, send each poster a short follow-up on the job they posted.
+
+## Progress, 28 Dec 2026 (evening batch, company websites)
+
+| Company | Role | Where | Result |
+|---|---|---|---|
+| Arabic.AI | Forward Deployed Engineer – AI (Riyadh, remote contract) | Workable | ✅ Submitted (start: immediately, USD 4,800/month) |
+| Scale AI | Senior Applied AI Engineer (Kuwait City) | Greenhouse | ✅ Submitted (3x/week in office: Yes) |
+| ClearGrid | Full Stack Engineer (Dubai) | Teamtailor | ✅ Submitted (notice 0, AED 16,000) |
+| Arada | Senior AI Engineer (Dubai) | Teamtailor | ✅ Submitted (leading AI teams: No; current salary INR 65,000/month; short cover note) |
+
+**Checked and skipped, with reasons:**
+- Bain PEG AI: the company site lists Europe only, not Abu Dhabi.
+- Harmattan AI FDE: needs Python plus C++/Rust/Go, and is defence field work.
+- Presight Senior AI: needs 6–10+ yrs, heavy ML/CV, and lists Amman.
+- techcarrot: no longer accepting applications.
+- ClearGrid Backend II: a duplicate of the Full Stack role just applied to.
+- ClearGrid Voice AI II: needs 2+ yrs of telephony work.
+
+**From the research agent's fresh hunt (scratchpad fresh-hunt-28dec-b.md), 28 Dec night:**
+
+| Company | Role | Where | Result |
+|---|---|---|---|
+| Alpheya | Forward Deployed Engineer (Abu Dhabi) | Workable | ✅ Submitted (client software Yes, AI-agent code Yes, 20% travel Yes) |
+| Cognition (Devin) | Forward Deployed Engineer – Doha | Ashby | ✅ Submitted |
+| Scale AI | Senior Full-Stack SWE (Defense), Doha | Greenhouse | ✅ Submitted (asks 5+ yrs, a stretch; authorized No, sponsorship Yes, no restrictive agreements) |
+| Epic Markets | Full-Stack SWE (Dubai) | LinkedIn Easy Apply | ✅ Submitted |
+
+- **Skipped:**
+  - Lucidya: an ML/PyTorch model-training role.
+  - Analog: device and networking work.
+  - spiderSilk: wants a proven FDE delivery record.
+  - Unison: 6+ yrs, Azure.
+- **Still open:**
+  - UBS Doha Fullstack (ref 344116BR): needs Java/Spring, which the CV lists; long website form.
+  - Noon Academy Senior Product Engineer (Riyadh).
+  - Kudo Senior AI Engineer (5+ yrs).
+- **LinkedIn invites:**
+  - Ali H. Askar (Epic Markets job poster).
+  - Mehdi Messaoudi (Head of Talent, Alpheya).
+  - No in-house recruiter was found for ClearGrid, Arada, Scale or Cognition.
+- **From now on, attach resume2.html as Asif-Khan-Resume-2026.pdf (on the phone in Download).**
