@@ -83,3 +83,33 @@ This is built from the three research tracks in [DEMAND-RESEARCH-PLAN-2026-12-24
 | Hamsa – FDE (KSA) | ✅ Sent 21:02. FDE yrs 0, prod code Yes, LLM prod Yes, enterprise deployments No |
 | Procapita – Sr Full Stack (Kuwait) | ✅ Sent 21:03. Full-stack Yes, published iOS+Android apps No (not confirmed) |
 | Saal.ai – Full Stack (Abu Dhabi) | ⏸ Form filled (3 yrs, microservices Yes, notice 0, AED 16000) but NOT submitted. Paused by Asif |
+
+## Progress, 28 Dec 2026
+
+| Lead | Status |
+|---|---|
+| Saal.ai – Full Stack (Abu Dhabi) | ✅ Sent (LinkedIn). 3 yrs, microservices Yes, notice 0, AED 16000 |
+| Gateworth – Full Stack Fintech & AI (Dubai) | ✅ Sent (LinkedIn, no questions) |
+| Confidential Government – AI Engineer (Riyadh) | ✅ Sent (LinkedIn, one-page form, no questions) |
+| Ziina – Full-Stack Internal Tools (Dubai) | ✅ Sent (Ashby) |
+| Brain Co – AI Product Engineer | ✅ Sent (Ashby). Location: open to Abu Dhabi or Doha |
+| OpenAI – FDE UAE | ✅ Sent (Ashby). Start 28 Dec, authorized No, sponsorship Yes |
+| Technology Lab – Full Stack (Doha) 4504342279 | ✅ Sent (LinkedIn). Bachelor's Yes, eng 4, web 4 |
+| Goaco – Sr Agentic AI Dev (Dubai) 4504728771 | ✅ Sent. Eng 4, AI 3, onsite Yes, sponsorship Yes |
+| Elite HR – GenAI Engineer (Abu Dhabi) 4505253393 | ✅ Sent. Agents deployed 2 (KOTA, n-xtract), current AED 2850, expected 16000, LangChain/multi-agent No, WhatsApp/CRM agents No |
+| Esri – SDE II Python (Sharjah) 4489102804 | ✅ Sent. AED 192000/yr |
+| Jobgether – Sr Product Engineer (UAE) 4504638929 | ✅ Sent |
+| Jobgether – AI Engineer (KSA) 4504692132 | ✅ Sent |
+| Arabic.AI Doha | ⏸ Needs two references (required) |
+| Arabic.AI Riyadh | ⏳ Can apply (references optional); tab lost, redo |
+| Foodics | ⏸ Needs a real "bug that took >1 day" story |
+| Dalil IT – AI Engineer (Dubai) 4504223391 | ⏸ Asks Arabic level. Draft saved |
+| Presight, ClearGrid Backend, Property Finder, Harmattan, Arada, Bain, Revolut, Kraken, Takamol, Scale AI Kuwait | ⏳ Company website only |
+
+Fresh-role research (23–28 Dec) and job-poster contacts: see scratchpad fresh-28dec.md summary. Posters: Karthik Tulluri (HyROI), Pavan Maurya (Open Innovation AI), Nesma Ahmed (QSIT), Esraa Hanafy (ITS), Pratik Vaid & Shaheen Aliyatt (malomatia).
+
+**LinkedIn outreach, 28 Dec:**
+- Invites pending: Karthik Tulluri (HyROI), Pavan Maurya (Open Innovation AI), Nesma Ahmed (QSIT), Shaheen Aliyatt (malomatia).
+- Message sent: Esraa Hanafy (ITS, already 1st-degree), a follow-up on the 24 Dec AI Full Stack application.
+- Skipped: Pratik Vaid, who now works at Freedom Consulting, not malomatia.
+- When the invites are accepted, send each poster a short follow-up on the job they posted.
