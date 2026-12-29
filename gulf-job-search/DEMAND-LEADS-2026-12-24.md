@@ -167,3 +167,10 @@ Fresh-role research (23–28 Dec) and job-poster contacts: see scratchpad fresh-
 | Talent Leaders (info@talentleaders.me) | ✅ Emailed with resume attached |
 | ALPHA10X (hr@alpha10x.com) | ✅ Emailed with resume attached (acknowledged the 7+ yrs stretch) |
 | LinkedIn follow-ups | Ali H. Askar still Pending. No new acceptances from the targets yet |
+| Talent Leaders | info@ bounced. Re-sent to consult@talentleaders.me (also on their site) ✅ |
+| DubaiData – Backend Developer NestJS (Dubai, remote, LinkedIn 4505061992) | ❌ Closed while applying: "Not currently accepting applications" about 25 min after posting. Connected with the poster Mohammed Nizamuddin (HR Manager), invite Pending |
+| Agency Helix – AI Solutions Developer, AI Agents (Abu Dhabi, LinkedIn 4506814869) | ✅ Easy Apply sent. English Professional, AI 2 yrs, Python 3, JS 4. Built agents, AI web apps, MVP/SaaS, RAG and LLM APIs: Yes. n8n/Zapier: No. Based in UAE: No. Full-time Abu Dhabi: Yes |
+| Fuse Energy – Senior/Lead Backend Engineer (Dubai, LinkedIn 4458285926) | ✅ Easy Apply sent (second Fuse role after Applied AI on 24 Dec). Largest scale: "Not sure". Ticked APIs for multiple teams, distributed systems, infra/platform |
+| Skipped from fresh-hunt-29dec | Jobgether Senior AI (needs UAE residency, 5+ yrs). edari Senior AI (6+ yrs, contract). Lucidya AI Ops (MLOps, KSA-resident). Ziina Web (already applied to Ziina). Property Finder (6+ yrs and Go) |
+
+Note: on LinkedIn, upload new resumes in Job application settings (linkedin.com/jobs/application-settings) first. A resume uploaded inside Easy Apply was not saved server-side. Asif-Khan-Resume-2026.pdf is now saved there and preselected.
