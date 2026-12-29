@@ -154,3 +154,16 @@ Fresh-role research (23–28 Dec) and job-poster contacts: see scratchpad fresh-
   - Mehdi Messaoudi (Head of Talent, Alpheya).
   - No in-house recruiter was found for ClearGrid, Arada, Scale or Cognition.
 - **From now on, attach resume2.html as Asif-Khan-Resume-2026.pdf (on the phone in Download).**
+
+## Progress, 29 Dec 2026 (new resume: Asif-Khan-Resume-2026.pdf)
+
+| Lead | Result |
+|---|---|
+| Noon Academy – Senior Product Engineer (Riyadh, Teamtailor) | ✅ Submitted ("Thanks for applying"). Riyadh 5 days on-site: Yes. Role summary and AI-workflow answer (Claude Code, MCP server, test-first) taken from resume2. Cover note covers relocation, immediate joining and sponsorship. References step skipped |
+| Noon Academy – AI Engineer | Skipped: based in London |
+| UBS Doha – Fullstack SWE (344116BR) | ⏸ BrassRing portal needs a login. "Sign in with LinkedIn" asked for the LinkedIn password in Chrome. **Waiting on the user** (sign in once, or allow creating a UBS account) |
+| Penta Consulting (info@pentaconsulting.com) | ✅ Emailed with resume attached |
+| Michael Page Dubai (clientmiddleeast@michaelpage.ae, ref JN-112026-7141091) | ✅ Emailed with resume attached |
+| Talent Leaders (info@talentleaders.me) | ✅ Emailed with resume attached |
+| ALPHA10X (hr@alpha10x.com) | ✅ Emailed with resume attached (acknowledged the 7+ yrs stretch) |
+| LinkedIn follow-ups | Ali H. Askar still Pending. No new acceptances from the targets yet |
